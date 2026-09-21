@@ -1,0 +1,9 @@
+[project]
+name = "iedc-website"
+version = "1.0.0"
+description = "IEDC IEM Salt Lake - Innovation and Entrepreneurship Development Center Website"
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.2",
+]
