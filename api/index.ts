@@ -1,5 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "../server/routes.js"; // Note: might need .ts or not depending on bundler, but Vercel handles this. Wait, let's use standard import.
+import { registerRoutes } from "../server/routes";
 
 const app = express();
 app.use(express.json());
