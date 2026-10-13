@@ -10,12 +10,12 @@ import iemLogo from "@assets/iem_logo_1754317566104.png";
 import uemLogo from "@assets/uem_logo_1754317566102.png";
 
 // Import Hero Background Images
-import heroImg1 from "@/assets/hero_images/iedc-4.jpeg";
-import heroImg2 from "@/assets/hero_images/iedc-1.jpeg";
-import heroImg3 from "@/assets/hero_images/iedc-2.jpeg";
-import heroImg4 from "@/assets/hero_images/iedc-3.jpeg";
-import heroImg5 from "@/assets/hero_images/iedc-5.jpeg";
-import heroImg6 from "@/assets/hero_images/iedc-6.jpeg";
+import heroImg1 from "@/assets/bengal_e_summit_2025_1.jpg";
+import heroImg2 from "@/assets/bengal_e_summit_2025_2.jpg";
+import heroImg3 from "@/assets/bengal_e_summit_2025_3.jpg";
+import heroImg4 from "@/assets/bengal_e_summit_2025_4.jpg";
+import heroImg5 from "@/assets/bengal_e_summit_2025_5.jpg";
+import heroImg6 from "@/assets/bengal_e_summit_2025_6.jpg";
 
 const heroImages = [heroImg1, heroImg2, heroImg3, heroImg4, heroImg5, heroImg6];
 

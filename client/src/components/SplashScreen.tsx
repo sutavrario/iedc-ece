@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import iemLogo from "@assets/iem_logo_1754317566104.png";
 import uemLogo from "@assets/uem_logo_1754317566102.png";
 import iedcLogo from "@assets/IEDC_Logo_1753773593525.png";
-import curtainBg from "@/assets/hero_images/iedc-4.jpeg";
+import curtainBg from "@/assets/bengal_e_summit_2025_1.jpg";
 
 export default function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
