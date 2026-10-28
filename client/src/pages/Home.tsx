@@ -99,7 +99,7 @@ function AnimatedNumber({ value }: { value: number }) {
       let start = 0;
       const duration = 2000; // ms
       const increment = value / (duration / 16); // 60fps
-      
+
       const timer = setInterval(() => {
         start += increment;
         if (start >= value) {
@@ -192,19 +192,19 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
           <div className="text-center">
-            <motion.div 
+            <motion.div
               className="flex justify-center mb-8"
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
             >
-              <img 
-                src={iedcLogo} 
-                alt="IEDC IEM Salt Lake Logo" 
+              <img
+                src={iedcLogo}
+                alt="IEDC IEM Salt Lake Logo"
                 className="w-32 h-32 object-contain drop-shadow-2xl"
               />
             </motion.div>
-            <motion.h1 
+            <motion.h1
               className="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -212,7 +212,7 @@ export default function Home() {
             >
               Innovation and Entrepreneurship Development Center
             </motion.h1>
-            <motion.p 
+            <motion.p
               className="text-xl md:text-2xl mb-4 font-light tracking-wide text-blue-100"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -226,19 +226,19 @@ export default function Home() {
 
       {/* Opportunities Section */}
       <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative z-10 border-t border-slate-200 overflow-hidden">
-        
+
         {/* Left Side IEM Logo */}
         <div className="hidden xl:flex absolute left-4 2xl:left-12 top-1/2 -translate-y-1/2 z-0 group pointer-events-none">
           <img src={iemLogo} alt="IEM Logo" className="w-32 2xl:w-48 opacity-20 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0 drop-shadow-xl pointer-events-auto cursor-pointer" />
         </div>
-        
+
         {/* Right Side UEM Logo */}
         <div className="hidden xl:flex absolute right-4 2xl:right-12 top-1/2 -translate-y-1/2 z-0 group pointer-events-none">
           <img src={uemLogo} alt="UEM Logo" className="w-32 2xl:w-48 opacity-20 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0 drop-shadow-xl pointer-events-auto cursor-pointer" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div 
+          <motion.div
             className="text-center mb-20"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -266,7 +266,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 xl:gap-10">
             {/* Startup Funding Column */}
-            <motion.div 
+            <motion.div
               className="relative group rounded-[2.5rem] bg-white hover:bg-gradient-to-br hover:from-white hover:to-blue-50/50 transition-all duration-500 shadow-xl hover:shadow-2xl shadow-blue-900/5 hover:shadow-blue-500/20 flex flex-col h-full border border-gray-100 overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -274,7 +274,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
             >
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 to-indigo-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-              
+
               <div className="p-8 flex flex-col h-full z-10">
                 <div className="flex items-center gap-5 mb-8 pb-6 border-b border-slate-100 pr-12">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
@@ -285,7 +285,7 @@ export default function Home() {
                     <p className="text-sm text-slate-500 font-bold mt-1 uppercase tracking-wider">Recent investments</p>
                   </div>
                 </div>
-                
+
                 <div className="flex flex-col gap-4 flex-grow">
                   {displayOpportunities.funding.slice(0, 5).map((item: any) => (
                     <a key={item.id} href={item.source || "#"} target={item.source ? "_blank" : undefined} rel="noopener noreferrer" className="group/item p-5 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 cursor-pointer border border-transparent hover:border-blue-100 hover:shadow-lg hover:shadow-blue-900/5 block">
@@ -306,7 +306,7 @@ export default function Home() {
                     </a>
                   ))}
                 </div>
-                
+
                 <Dialog>
                   <DialogTrigger asChild>
                     <button className="mt-8 w-full py-4 rounded-2xl bg-slate-50 hover:bg-gradient-to-r hover:from-blue-600 hover:to-indigo-600 text-slate-600 hover:text-white font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn border border-slate-100 hover:border-transparent shadow-sm">
@@ -343,7 +343,7 @@ export default function Home() {
             </motion.div>
 
             {/* Grant-in-aid Column */}
-            <motion.div 
+            <motion.div
               className="relative group rounded-[2.5rem] bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50/50 transition-all duration-500 shadow-xl hover:shadow-2xl shadow-purple-900/5 hover:shadow-purple-500/20 flex flex-col h-full border border-gray-100 overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -351,7 +351,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
             >
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-400 to-fuchsia-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-              
+
               <div className="p-8 flex flex-col h-full z-10">
                 <div className="flex items-center gap-5 mb-8 pb-6 border-b border-slate-100 pr-12">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center shadow-lg shadow-purple-500/30 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
@@ -362,7 +362,7 @@ export default function Home() {
                     <p className="text-sm text-slate-500 font-bold mt-1 uppercase tracking-wider">Research & Innovation</p>
                   </div>
                 </div>
-                
+
                 <div className="flex flex-col gap-4 flex-grow">
                   {displayOpportunities.grants.slice(0, 5).map((item: any) => (
                     <a key={item.id} href={item.source || "#"} target={item.source ? "_blank" : undefined} rel="noopener noreferrer" className="group/item p-5 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 cursor-pointer border border-transparent hover:border-purple-100 hover:shadow-lg hover:shadow-purple-900/5 block">
@@ -383,7 +383,7 @@ export default function Home() {
                     </a>
                   ))}
                 </div>
-                
+
                 <Dialog>
                   <DialogTrigger asChild>
                     <button className="mt-8 w-full py-4 rounded-2xl bg-slate-50 hover:bg-gradient-to-r hover:from-purple-600 hover:to-fuchsia-600 text-slate-600 hover:text-white font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn border border-slate-100 hover:border-transparent shadow-sm">
@@ -420,7 +420,7 @@ export default function Home() {
             </motion.div>
 
             {/* Internships Column */}
-            <motion.div 
+            <motion.div
               className="relative group rounded-[2.5rem] bg-white hover:bg-gradient-to-br hover:from-white hover:to-teal-50/50 transition-all duration-500 shadow-xl hover:shadow-2xl shadow-teal-900/5 hover:shadow-emerald-500/20 flex flex-col h-full border border-gray-100 overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -428,7 +428,7 @@ export default function Home() {
               transition={{ delay: 0.3 }}
             >
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-400 to-emerald-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
-              
+
               <div className="p-8 flex flex-col h-full z-10">
                 <div className="flex items-center gap-5 mb-8 pb-6 border-b border-slate-100 pr-12">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 text-white flex items-center justify-center shadow-lg shadow-teal-500/30 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
@@ -439,7 +439,7 @@ export default function Home() {
                     <p className="text-sm text-slate-500 font-bold mt-1 uppercase tracking-wider">Student opportunities</p>
                   </div>
                 </div>
-                
+
                 <div className="flex flex-col gap-4 flex-grow relative z-10">
                   {/* Coming Soon Overlay */}
                   <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/60 backdrop-blur-sm rounded-2xl">
@@ -466,7 +466,7 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
-                
+
                 <Dialog>
                   <DialogTrigger asChild>
                     <button className="mt-8 w-full py-4 rounded-2xl bg-slate-50 hover:bg-gradient-to-r hover:from-teal-500 hover:to-emerald-500 text-slate-600 hover:text-white font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn border border-slate-100 hover:border-transparent shadow-sm">
@@ -516,7 +516,7 @@ export default function Home() {
               Quick Links
             </h2>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex flex-wrap justify-center gap-2 md:gap-3 lg:gap-4 w-full max-w-7xl mx-auto"
             variants={containerVariants}
             initial="hidden"
