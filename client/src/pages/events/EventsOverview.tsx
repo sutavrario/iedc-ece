@@ -75,8 +75,8 @@ const eventsByYear = {
       id: "bengal-e-summit-2026",
       name: "Bengal E-Summit 2026",
       edition: "Third Edition",
-      date: "29–30 August, 2026",
-      venue: "IEM & UEM, Kolkata",
+      date: "August 29–30, 2026",
+      venue: "IEM Gurukul Campus, Salt Lake, Kolkata",
       participants: "Over 500 participants",
       description: "The Bengal E-Summit 2026 was the flagship entrepreneurial fest organized by the Institute of Engineering and Management (IEM) in association with the University of Engineering and Management (UEM), Kolkata.",
       status: "completed",
@@ -194,7 +194,7 @@ export default function EventsOverview() {
                           </p>
 
                           <div className="mt-auto">
-                            {event.status === 'completed' && event.id !== 'bengal-e-summit-2026' ? (
+                            {event.status === 'completed' ? (
                               <Link href={`/events/${event.id}`}>
                                 <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50/50 rounded-xl hover:from-blue-100 hover:to-indigo-100 transition-colors cursor-pointer border border-blue-100/50 group/btn">
                                   <span className="text-sm font-bold text-blue-900">View Event Details</span>

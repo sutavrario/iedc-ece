@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { User, Crown, Building, Users, ChevronRight } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
 import drSatyajitImg from "@assets/faculty_images/satyajit_chakrabarti.jpg";
 import drMalayImg from "@assets/faculty_images/malay_gangopadhyay.jpg";
@@ -9,14 +10,13 @@ import drIndranilImg from "@assets/faculty_images/indranil_maity.jpg";
 
 // Student images
 import sagnikChakrabortyImg from "@assets/student_images/sagnik_chakraborty.jpg";
+import sutavraMitraImg from "@assets/student_images/sutavra_mitra.jpg";
+import srudyutiDeyImg from "@assets/student_images/srudyuti_dey.jpg";
 import shrayasMitraImg from "@assets/student_images/shrayas_mitra.jpeg";
 import sagnikAdhikaryImg from "@assets/student_images/sagnik_adhikary.jpg";
 import snehangshuDeImg from "@assets/student_images/snehangshu_de.jpg";
 import aditiRaiImg from "@assets/student_images/aditi_rai.jpg";
 import deepBatabyalImg from "@assets/student_images/deep_batabyal.jpeg";
-import shreyaskarGangulyImg from "@assets/student_images/shreyaskar_ganguly.jpg";
-import arkaGhoshImg from "@assets/student_images/arka_ghosh.jpg";
-import saheliDebImg from "@assets/student_images/saheli_deb.jpg";
 import sayanChatterjeeImg from "@assets/student_images/sayan_chatterjee.jpg";
 import prasunitaDeImg from "@assets/student_images/prasunita_de.jpg";
 import ritabhasaChowdhuryImg from "@assets/student_images/ritabhasa_chowdhury.jpg";
@@ -72,8 +72,22 @@ const facultyMembers = [
 ];
 
 
+interface StudentMember {
+  name: string;
+  committees: string[];
+  image: string;
+  linkedin?: string;
+  imagePosition?: string;
+}
+
+interface StudentCommittee {
+  name: string;
+  bgColor: string;
+  members: StudentMember[];
+}
+
 // Student members organized by sub-committee hierarchy - students appear in ALL their committees
-const studentCommittees = [
+const studentCommittees: StudentCommittee[] = [
   {
     name: "Operation",
     bgColor: "bg-red-600",
@@ -82,6 +96,26 @@ const studentCommittees = [
         name: "Sagnik Chakraborty",
         committees: ["Operation"],
         image: sagnikChakrabortyImg
+      }
+    ]
+  },
+  {
+    name: "Software",
+    bgColor: "bg-green-600",
+    members: [
+      {
+        name: "Sutavra Mitra",
+        committees: ["Software"],
+        image: sutavraMitraImg,
+        linkedin: "https://www.linkedin.com/in/sutavrariomitra6/",
+        imagePosition: "center 35%",
+      },
+      {
+        name: "Srudyuti Dey",
+        committees: ["Software"],
+        image: srudyutiDeyImg,
+        linkedin: "https://www.linkedin.com/in/srudyuti-dey-021620322/",
+        imagePosition: "center 48%",
       }
     ]
   },
@@ -119,32 +153,6 @@ const studentCommittees = [
         name: "Shrayas Mitra",
         committees: ["Management", "Hardware"],
         image: shrayasMitraImg
-      }
-    ]
-  },
-  {
-    name: "Software",
-    bgColor: "bg-green-600",
-    members: [
-      {
-        name: "Shreyaskar Ganguly",
-        committees: ["Software"],
-        image: shreyaskarGangulyImg
-      },
-      {
-        name: "Arka Ghosh",
-        committees: ["Software", "Events Reports"],
-        image: arkaGhoshImg
-      },
-      {
-        name: "Saheli Deb",
-        committees: ["Software"],
-        image: saheliDebImg
-      },
-      {
-        name: "Sayan Chatterjee",
-        committees: ["Software", "Events Reports"],
-        image: sayanChatterjeeImg
       }
     ]
   },
@@ -295,7 +303,7 @@ const studentCommittees = [
       },
       {
         name: "Sayan Chatterjee",
-        committees: ["Software", "Events Reports"],
+        committees: ["Events Reports"],
         image: sayanChatterjeeImg
       }
     ]
@@ -459,15 +467,30 @@ export default function People() {
                           <img
                             src={member.image}
                             alt={member.name}
-                            className="w-full h-full object-cover object-[center_10%] group-hover:scale-110 transition-transform duration-500"
+                            style={{ objectPosition: member.imagePosition || 'center 10%' }}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           />
                         </div>
 
                         {/* Details Outside Below */}
                         <div className="flex flex-col items-center justify-center text-center px-2">
-                          <h4 className="text-base md:text-lg font-bold iedc-gray mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
-                            {member.name}
-                          </h4>
+                          <div className="flex items-center justify-center gap-1.5 mb-1">
+                            <h4 className="text-base md:text-lg font-bold iedc-gray line-clamp-2 group-hover:text-blue-600 transition-colors">
+                              {member.name}
+                            </h4>
+                            {member.linkedin && (
+                              <a
+                                href={member.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#0a66c2] hover:text-blue-700 transition-transform hover:scale-110 p-0.5 inline-flex items-center justify-center"
+                                title={`${member.name}'s LinkedIn Profile`}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <FaLinkedin className="w-4 h-4" />
+                              </a>
+                            )}
+                          </div>
                           
                           <div className="flex flex-wrap justify-center gap-1.5 mt-1">
                             {member.committees.slice(0, 2).map((comm, commIndex) => (

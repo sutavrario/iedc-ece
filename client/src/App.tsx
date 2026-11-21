@@ -12,6 +12,7 @@ import ResearchVerticals from "@/pages/ResearchVerticals";
 import EventsOverview from "@/pages/events/EventsOverview";
 import BengalESummit2024 from "@/pages/events/BengalESummit2024";
 import BengalESummit2025 from "@/pages/events/BengalESummit2025";
+import BengalESummit2026 from "@/pages/events/BengalESummit2026";
 import TriWizardTrials2025 from "@/pages/events/TriWizardTrials2025";
 import NationalScienceDay2024 from "@/pages/events/NationalScienceDay2024";
 import Gallery from "@/pages/Gallery";
@@ -43,6 +44,7 @@ function Router() {
         <Route path="/events" component={EventsOverview} />
         <Route path="/events/bengal-e-summit-2024" component={BengalESummit2024} />
         <Route path="/events/bengal-e-summit-2025" component={BengalESummit2025} />
+        <Route path="/events/bengal-e-summit-2026" component={BengalESummit2026} />
         <Route path="/events/triwizard-trials-2025" component={TriWizardTrials2025} />
         <Route path="/events/national-science-day-2024" component={NationalScienceDay2024} />
         <Route path="/gallery" component={Gallery} />
