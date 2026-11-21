@@ -51,11 +51,11 @@ const eventsByYear = {
       id: "bengal-e-summit-2025",
       name: "Bengal E-Summit 2025",
       edition: "Second Edition",
-      date: "July 2025 (TBA)",
+      date: "July, 2025",
       venue: "IEM Gurukul Campus",
       participants: "Expected 800+ attendees",
       description: "Expanded edition focusing on sustainable innovation and green technology entrepreneurship.",
-      status: "upcoming",
+      status: "completed",
       category: "Summit"
     },
     {
@@ -66,8 +66,21 @@ const eventsByYear = {
       venue: "Godrej Genesis, Kolkata",
       participants: "Expected 200+ participants",
       description: "A Hogwarts-inspired AI challenge with three magical events—Defence Against Dark Prompts, The Chambers of Agents, and Charms Without Wands.",
-      status: "upcoming",
+      status: "completed",
       category: "Competition"
+    }
+  ],
+  2026: [
+    {
+      id: "bengal-e-summit-2026",
+      name: "Bengal E-Summit 2026",
+      edition: "Third Edition",
+      date: "29–30 August, 2026",
+      venue: "IEM & UEM, Kolkata",
+      participants: "Over 500 participants",
+      description: "The Bengal E-Summit 2026 was the flagship entrepreneurial fest organized by the Institute of Engineering and Management (IEM) in association with the University of Engineering and Management (UEM), Kolkata.",
+      status: "completed",
+      category: "Summit"
     }
   ]
 };
@@ -176,12 +189,12 @@ export default function EventsOverview() {
                             </div>
                           </div>
 
-                          <p className="text-slate-600 text-sm mb-6 line-clamp-3 leading-relaxed">
+                          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
                             {event.description}
                           </p>
 
                           <div className="mt-auto">
-                            {(event.status === 'completed' || event.id === 'bengal-e-summit-2025' || event.id === 'triwizard-trials-2025') ? (
+                            {event.status === 'completed' && event.id !== 'bengal-e-summit-2026' ? (
                               <Link href={`/events/${event.id}`}>
                                 <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50/50 rounded-xl hover:from-blue-100 hover:to-indigo-100 transition-colors cursor-pointer border border-blue-100/50 group/btn">
                                   <span className="text-sm font-bold text-blue-900">View Event Details</span>
