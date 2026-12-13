@@ -65,13 +65,13 @@ const ACHIEVEMENT_PROJECTS: AchievementProject[] = [
     number: "2",
     name: "ARGUS",
     subtitle: "Home Automation with Drone",
-    badge: "1st Place & National Recognitions",
+    badge: "2nd Runner Up & National Recognitions",
     badgeClass: "bg-blue-100 text-blue-800 border-blue-200",
     accentGradient: "from-blue-600 to-indigo-600",
     achievements: [
       {
         title: "বাংলা ভাষায় বিজ্ঞান সম্মেলন",
-        result: "1st",
+        result: "2nd Runner Up",
         highlight: true,
       },
       {
@@ -113,13 +113,13 @@ const ACHIEVEMENT_PROJECTS: AchievementProject[] = [
     number: "4",
     name: "GESTURE CONTROL WHEELCHAIR",
     subtitle: "Assistive Robotics & Embedded Control",
-    badge: "2nd Runner Up",
+    badge: "1st Place",
     badgeClass: "bg-purple-100 text-purple-800 border-purple-200",
     accentGradient: "from-purple-600 to-indigo-600",
     achievements: [
       {
         title: "বাংলা ভাষায় বিজ্ঞান সম্মেলন",
-        result: "2nd Runner Up",
+        result: "1st",
         highlight: true,
       },
     ],
