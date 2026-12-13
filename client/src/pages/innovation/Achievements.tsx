@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Award, Medal, Mic, Trophy, Users } from "lucide-react";
+import asperImg from "@assets/asper.jpeg";
 
 interface AchievementEntry {
   title: string;
@@ -17,6 +18,8 @@ interface AchievementProject {
   badge: string;
   badgeClass: string;
   accentGradient: string;
+  image?: string;
+  imageAlt?: string;
   achievements: AchievementEntry[];
   teamMembers: string[];
   projectPresenter?: string;
@@ -31,6 +34,8 @@ const ACHIEVEMENT_PROJECTS: AchievementProject[] = [
     badge: "National & State Recognitions",
     badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
     accentGradient: "from-amber-500 to-orange-600",
+    image: asperImg,
+    imageAlt: "Team AsPER receiving the Tata Young Innovator award",
     achievements: [
       {
         title: "Tata Young Innovator",
@@ -239,6 +244,18 @@ export default function Achievements() {
                     <p className="text-sm sm:text-base font-semibold text-blue-700 mt-1 mb-5">
                       {project.subtitle}
                     </p>
+
+                    {project.image && (
+                      <div className="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt || project.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-64 sm:h-72 object-cover object-[center_38%]"
+                        />
+                      </div>
+                    )}
 
                     {/* Awards / Achievements List */}
                     <div className="space-y-2.5">
