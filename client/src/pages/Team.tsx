@@ -33,6 +33,7 @@ import sangitaKantaImg from "@assets/student_images/sangita_kanta.jpeg";
 import nayonikaSarkarImg from "@assets/student_images/nayonika_sarkar.jpeg";
 import ruparnaDeyImg from "@assets/student_images/ruparna_dey.jpeg";
 import trinayaneeSahaImg from "@assets/student_images/trinayanee_saha.jpeg";
+import koyelBandyopadhyayImg from "@assets/student_images/koyel_bandyopadhay.jpeg";
 
 const facultyMembers = [
   {
@@ -322,6 +323,13 @@ const studentCommittees: StudentCommittee[] = [
         committees: ["Events", "Publications & Patents"],
         image: sangitaKantaImg,
         linkedin: "https://www.linkedin.com/in/sangita-kanta-3aa0b4389",
+      },
+      {
+        name: "Koyel Bandyopadhyay",
+        committees: ["Events"],
+        image: koyelBandyopadhyayImg,
+        linkedin: "https://www.linkedin.com/in/koyel-bandyopadhyay25?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+        imagePosition: "center 20%",
       },
     ],
   },
