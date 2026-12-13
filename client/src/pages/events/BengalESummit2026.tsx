@@ -19,7 +19,6 @@ import {
   TrendingUp,
   Image as ImageIcon,
   Globe,
-  ArrowLeft,
   Building,
   CheckCircle2,
   Maximize2,
@@ -207,26 +206,6 @@ export default function BengalESummit2026() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Top Back Navigation Bar */}
-      <section className="bg-white border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <Link href="/events">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors cursor-pointer group">
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              <span>Back to Events Overview</span>
-            </div>
-          </Link>
-          <div className="flex items-center gap-2">
-            <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold px-3 py-1 text-xs">
-              Completed
-            </Badge>
-            <Badge className="bg-blue-50 text-blue-700 border-blue-200 font-semibold px-3 py-1 text-xs">
-              {summitDetails.edition}
-            </Badge>
-          </div>
-        </div>
-      </section>
-
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white py-14 sm:py-20 lg:py-28">
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -239,9 +218,14 @@ export default function BengalESummit2026() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
-              <Flame className="w-4 h-4 text-amber-400" />
-              Flagship Entrepreneurship Fest 2026
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold shadow-sm">
+                <Flame className="w-4 h-4 text-amber-400" />
+                Flagship Entrepreneurship Fest 2026 • {summitDetails.edition}
+              </div>
+              <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-400/30 font-semibold px-3 py-1 text-xs">
+                Completed
+              </Badge>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight mb-6">

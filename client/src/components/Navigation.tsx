@@ -127,14 +127,25 @@ export default function Navigation() {
       }`}
     >
       <div className="px-3 sm:px-6 lg:px-6 xl:px-10 py-1">
-        <div className="flex justify-between items-center h-16 sm:h-18 lg:h-20">
+        <div className="relative flex justify-between items-center h-16 sm:h-[72px] lg:h-20">
           {/* IEM Logo - Left */}
           <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center" aria-label="IEDC ECE Home">
+            <Link href="/" className="flex items-center" aria-label="IEDC IEM Home">
               <img
                 src={iemLogo}
                 alt="IEM Logo"
-                className="h-12 sm:h-16 lg:h-16 xl:h-20 w-auto object-contain"
+                className="h-10 sm:h-14 lg:h-16 xl:h-20 w-auto object-contain"
+              />
+            </Link>
+          </div>
+
+          {/* IEDC ECE Logo - Center (Phone browsers only) */}
+          <div className="md:hidden absolute left-1/2 -translate-x-1/2 flex-shrink-0">
+            <Link href="/" className="flex items-center" aria-label="IEDC ECE Home">
+              <img
+                src={iedcLogo}
+                alt="IEDC ECE Logo"
+                className="h-11 sm:h-14 w-auto object-contain"
               />
             </Link>
           </div>
@@ -210,11 +221,11 @@ export default function Navigation() {
           </div>
 
           {/* Mobile & Tablet Portrait controls (Phone & iPad portrait <1024px) */}
-          <div className="lg:hidden flex items-center gap-2 sm:gap-3">
+          <div className="lg:hidden flex items-center gap-1.5 sm:gap-3">
             <img
               src={uemLogo}
               alt="UEM Logo"
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-9 sm:h-12 w-auto object-contain"
             />
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>

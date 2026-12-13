@@ -1,7 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Users, Trophy, Star, ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
+import { Calendar, MapPin, Clock, Users, Trophy, Star } from "lucide-react";
 import event1 from "@assets/Screenshot 2025-07-29 120336_1753770916701.png";
 import event2 from "@assets/Screenshot 2025-07-29 120355_1753770916701.png";
 import event3 from "@assets/Screenshot 2025-07-29 120410_1753770916701.png";
@@ -68,22 +67,10 @@ const eventImages = [
 export default function BengalESummit2024() {
   return (
     <div>
-      {/* Back Navigation */}
-      <section className="py-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/events">
-            <div className="flex items-center text-iedc-blue hover:text-blue-700 transition-colors cursor-pointer">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              <span className="text-sm font-medium">Back to Events</span>
-            </div>
-          </Link>
-        </div>
-      </section>
-
       {/* Hero Section */}
       <section className="py-16 bg-gradient-to-r from-iedc-blue to-iedc-light-blue text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{eventDetails.name}</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">{eventDetails.name}</h1>
           <Badge className="bg-white text-black text-lg px-6 py-2 mb-6 font-semibold border-2 border-white">
             {eventDetails.edition}
           </Badge>
