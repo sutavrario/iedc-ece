@@ -182,7 +182,7 @@ export default function Home() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white relative overflow-hidden min-h-[85vh] sm:min-h-screen flex items-center pt-28 pb-16 sm:py-20">
+      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white relative overflow-hidden mt-[73px] sm:mt-[81px] md:mt-0 min-h-[calc(100svh-73px)] sm:min-h-[calc(100svh-81px)] md:min-h-screen flex items-center pt-10 pb-14 sm:pt-12 sm:pb-16 md:py-20">
         {/* Background Slideshow */}
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <AnimatePresence initial={false}>
