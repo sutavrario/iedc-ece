@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Lightbulb } from "lucide-react";
 import { FaTwitter, FaFacebook, FaLinkedin } from "react-icons/fa";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import iedcLogo from "@assets/IEDC_Logo_1753773593525.png";
 
 const quickLinks = [
@@ -72,6 +73,9 @@ export default function Footer() {
               >
                 <FaLinkedin className="h-5 w-5" />
               </a>
+            </div>
+            <div className="mt-5">
+              <InstallAppButton variant="footer" />
             </div>
           </div>
 

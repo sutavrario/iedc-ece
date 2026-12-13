@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Info, Eye, Target, Users, Rocket, Images, Mail, TrendingUp, Calendar, Briefcase, Award, Lightbulb, ArrowRight, ExternalLink, RefreshCw } from "lucide-react";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -221,6 +222,14 @@ export default function Home() {
             >
               IEM Salt Lake
             </motion.p>
+            <motion.div
+              className="mt-5 flex justify-center"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.5, type: "spring", stiffness: 100 }}
+            >
+              <InstallAppButton variant="hero" />
+            </motion.div>
           </div>
         </div>
       </section>

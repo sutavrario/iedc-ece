@@ -7,6 +7,7 @@ import iemLogo from "@assets/iem_logo_1754317566104.png";
 import uemLogo from "@assets/uem_logo_1754317566102.png";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -298,6 +299,12 @@ export default function Navigation() {
                       {item.name}
                     </Link>
                   ))}
+                  <div className="pt-4 mt-2 border-t border-slate-200">
+                    <InstallAppButton
+                      variant="drawer"
+                      onAction={() => setMobileMenuOpen(false)}
+                    />
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
