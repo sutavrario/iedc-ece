@@ -39,6 +39,7 @@ export default function Navigation() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const [mobileHoveredPath, setMobileHoveredPath] = useState<string | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const dropdownTimeoutRef = React.useRef<NodeJS.Timeout>();
@@ -106,7 +107,48 @@ export default function Navigation() {
     );
   };
 
-  const isDropdownActive = location.startsWith("/innovation");
+  const renderMobileNavItem = (item: { name: string; path: string }, isSubItem = false) => {
+    const isActive = location === item.path;
+    const isHovered = mobileHoveredPath === item.path;
+    const showPill = isHovered || (isActive && !mobileHoveredPath);
+
+    return (
+      <Link
+        key={item.path}
+        href={item.path}
+        onClick={() => setMobileMenuOpen(false)}
+        onMouseEnter={() => setMobileHoveredPath(item.path)}
+        onFocus={() => setMobileHoveredPath(item.path)}
+        onTouchStart={() => setMobileHoveredPath(item.path)}
+        className={`relative block rounded-full transition-colors ${
+          isSubItem ? "px-3.5 py-2 text-sm" : "px-4 py-2.5 text-base"
+        }`}
+      >
+        {showPill && (
+          <motion.div
+            layoutId="mobile-nav-pill"
+            className="absolute inset-0 bg-white/60 border border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.4)] backdrop-blur-md rounded-full pointer-events-none"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          />
+        )}
+        <span
+          className={`relative z-10 transition-colors ${
+            isActive || isHovered
+              ? isSubItem
+                ? "text-blue-700 font-bold"
+                : "text-blue-700 font-extrabold"
+              : isSubItem
+                ? "text-slate-700 font-semibold"
+                : "text-slate-800 font-bold"
+          }`}
+        >
+          {item.name}
+        </span>
+      </Link>
+    );
+  };
+
+  const isDropdownActive = location.startsWith("/innovation") || location === "/consultancy" || location === "/research-verticals";
   const isDropdownHovered = hoveredPath === "/innovation";
   const showDropdownPill = isDropdownHovered || (isDropdownActive && !hoveredPath);
 
@@ -227,7 +269,13 @@ export default function Navigation() {
               alt="UEM Logo"
               className="h-9 sm:h-12 w-auto object-contain"
             />
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <Sheet
+              open={mobileMenuOpen}
+              onOpenChange={(open) => {
+                setMobileMenuOpen(open);
+                if (!open) setMobileHoveredPath(null);
+              }}
+            >
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
@@ -243,58 +291,29 @@ export default function Navigation() {
                   <SheetTitle>Navigation Menu</SheetTitle>
                   <SheetDescription>Main navigation links for IEDC ECE</SheetDescription>
                 </SheetHeader>
-                <div className="flex flex-col space-y-2 mt-8 pb-8">
+                <div
+                  className="flex flex-col space-y-2 mt-8 pb-8"
+                  onMouseLeave={() => setMobileHoveredPath(null)}
+                >
                   {/* Home, About, People */}
-                  {navigationItems.slice(0, 3).map((item) => (
-                    <Link
-                      key={item.path}
-                      href={item.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${location === item.path
-                        ? "text-blue-700 bg-blue-50"
-                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
-                        }`}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {navigationItems.slice(0, 3).map((item) => renderMobileNavItem(item))}
 
                   {/* Innovation & Research Section for Mobile & iPad */}
                   <div className="px-3 py-2">
-                    <div className="text-base font-bold text-slate-900 mb-2 px-1">
-                      Innovation & Research
+                    <div
+                      className={`text-base font-bold mb-2 px-1 transition-colors ${
+                        isDropdownActive ? "text-blue-700" : "text-slate-900"
+                      }`}
+                    >
+                      Innovation &amp; Research
                     </div>
                     <div className="pl-3 space-y-1 border-l-2 border-blue-200">
-                      {innovationSubItems.map((subItem) => (
-                        <Link
-                          key={subItem.path}
-                          href={subItem.path}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location === subItem.path
-                            ? "text-blue-700 font-semibold bg-blue-50"
-                            : "text-slate-700 hover:text-blue-700 hover:bg-slate-100"
-                            }`}
-                        >
-                          {subItem.name}
-                        </Link>
-                      ))}
+                      {innovationSubItems.map((subItem) => renderMobileNavItem(subItem, true))}
                     </div>
                   </div>
 
                   {/* Events, Gallery, Contact */}
-                  {navigationItems.slice(3).map((item) => (
-                    <Link
-                      key={item.path}
-                      href={item.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${location === item.path
-                        ? "text-blue-700 bg-blue-50"
-                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
-                        }`}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {navigationItems.slice(3).map((item) => renderMobileNavItem(item))}
                   <div className="pt-4 mt-2 border-t border-slate-200">
                     <InstallAppButton
                       variant="drawer"
