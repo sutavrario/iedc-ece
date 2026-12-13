@@ -19,9 +19,9 @@ const navigationItems = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "People", path: "/people" },
+  { name: "Achievements", path: "/innovation/achievements" },
   { name: "Events", path: "/events" },
   { name: "Gallery", path: "/gallery" },
-  { name: "Contact", path: "/contact" },
 ];
 
 const innovationSubItems = [
@@ -31,7 +31,6 @@ const innovationSubItems = [
   { name: "Patents", path: "/innovation/patents" },
   { name: "Publications", path: "/innovation/publications" },
   { name: "Start-ups", path: "/innovation/startups" },
-  { name: "Achievements", path: "/innovation/achievements" },
   { name: "Consultancy", path: "/consultancy" },
 ];
 
@@ -148,7 +147,10 @@ export default function Navigation() {
     );
   };
 
-  const isDropdownActive = location.startsWith("/innovation") || location === "/consultancy" || location === "/research-verticals";
+  const isDropdownActive =
+    (location.startsWith("/innovation") && location !== "/innovation/achievements") ||
+    location === "/consultancy" ||
+    location === "/research-verticals";
   const isDropdownHovered = hoveredPath === "/innovation";
   const showDropdownPill = isDropdownHovered || (isDropdownActive && !hoveredPath);
 
@@ -246,7 +248,7 @@ export default function Navigation() {
                 </DropdownMenu>
               </div>
 
-              {/* Events, Gallery, Contact */}
+              {/* Achievements, Events, Gallery */}
               {navigationItems.slice(3).map(renderNavItem)}
             </div>
           </div>
@@ -312,7 +314,7 @@ export default function Navigation() {
                     </div>
                   </div>
 
-                  {/* Events, Gallery, Contact */}
+                  {/* Achievements, Events, Gallery */}
                   {navigationItems.slice(3).map((item) => renderMobileNavItem(item))}
                   <div className="pt-4 mt-2 border-t border-slate-200">
                     <InstallAppButton
