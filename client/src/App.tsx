@@ -27,6 +27,8 @@ import InnovationProjects from "@/pages/innovation/Projects";
 import InnovationJournal from "@/pages/innovation/Journal";
 import InnovationConference from "@/pages/innovation/Conference";
 import InnovationBookChapter from "@/pages/innovation/BookChapter";
+import InnovationAchievements from "@/pages/innovation/Achievements";
+import Consultancy from "@/pages/Consultancy";
 import { Redirect } from "wouter";
 
 function TeamRedirect() {
@@ -58,6 +60,8 @@ function Router() {
         <Route path="/innovation/publications/conference" component={InnovationConference} />
         <Route path="/innovation/publications/books" component={InnovationBookChapter} />
         <Route path="/innovation/projects" component={InnovationProjects} />
+        <Route path="/innovation/achievements" component={InnovationAchievements} />
+        <Route path="/consultancy" component={Consultancy} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

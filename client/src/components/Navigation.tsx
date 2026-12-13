@@ -31,6 +31,8 @@ const innovationSubItems = [
   { name: "Patents", path: "/innovation/patents" },
   { name: "Publications", path: "/innovation/publications" },
   { name: "Start-ups", path: "/innovation/startups" },
+  { name: "Achievements", path: "/innovation/achievements" },
+  { name: "Consultancy", path: "/consultancy" },
 ];
 
 export default function Navigation() {
@@ -38,7 +40,7 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  
+
   const dropdownTimeoutRef = React.useRef<NodeJS.Timeout>();
   const isDropdownOpenRef = React.useRef(false);
 
@@ -92,11 +94,10 @@ export default function Navigation() {
             />
           )}
           <span
-            className={`relative z-10 text-sm xl:text-base font-bold transition-colors ${
-              isActive || isHovered
-                ? "text-blue-700 font-extrabold"
-                : "text-gray-900 dark:text-gray-100"
-            }`}
+            className={`relative z-10 text-sm xl:text-base font-bold transition-colors ${isActive || isHovered
+              ? "text-blue-700 font-extrabold"
+              : "text-gray-900 dark:text-gray-100"
+              }`}
           >
             {item.name}
           </span>
@@ -112,20 +113,19 @@ export default function Navigation() {
   const isHome = location === "/";
 
   return (
-    <motion.nav 
+    <motion.nav
       initial={isHome ? { y: -200 } : { y: 0 }}
       animate={{ y: 0 }}
-      transition={{ 
-        delay: isHome ? 2.6 : 0, 
-        type: "spring", 
-        stiffness: 80, 
-        damping: 15 
+      transition={{
+        delay: isHome ? 2.6 : 0,
+        type: "spring",
+        stiffness: 80,
+        damping: 15
       }}
-      className={`mx-2 sm:mx-4 xl:mx-auto max-w-7xl backdrop-blur-md border border-blue-900/30 transition-all duration-500 shadow-[0_0_50px_rgba(30,58,138,0.8)] overflow-hidden ${
-        isHome 
-          ? "bg-white rounded-b-[1.75rem] sm:rounded-b-[2.5rem] rounded-t-none mt-0 border-t-0" 
-          : "bg-white/90 rounded-2xl mt-1 sm:mt-2"
-      }`}
+      className={`mx-2 sm:mx-4 xl:mx-auto max-w-7xl backdrop-blur-md border border-blue-900/30 transition-all duration-500 shadow-[0_0_50px_rgba(30,58,138,0.8)] overflow-hidden ${isHome
+        ? "bg-white rounded-b-[1.75rem] sm:rounded-b-[2.5rem] rounded-t-none mt-0 border-t-0"
+        : "bg-white/90 rounded-2xl mt-1 sm:mt-2"
+        }`}
     >
       <div className="px-3 sm:px-6 lg:px-6 xl:px-10 py-1">
         <div className="relative flex justify-between items-center h-16 sm:h-[72px] lg:h-20">
@@ -161,7 +161,7 @@ export default function Navigation() {
               {navigationItems.slice(0, 3).map(renderNavItem)}
 
               {/* Innovation & Research Dropdown */}
-              <div 
+              <div
                 onMouseEnter={handleDropdownEnter}
                 onMouseLeave={handleDropdownLeave}
               >
@@ -175,17 +175,16 @@ export default function Navigation() {
                       />
                     )}
                     <span
-                      className={`relative z-10 text-sm xl:text-base font-bold flex items-center transition-colors ${
-                        isDropdownActive || isDropdownHovered
-                          ? "text-blue-700 font-extrabold"
-                          : "text-gray-900 dark:text-gray-100"
-                      }`}
+                      className={`relative z-10 text-sm xl:text-base font-bold flex items-center transition-colors ${isDropdownActive || isDropdownHovered
+                        ? "text-blue-700 font-extrabold"
+                        : "text-gray-900 dark:text-gray-100"
+                        }`}
                     >
                       Innovation & Research
                       <ChevronDown className="ml-1 h-4 w-4" />
                     </span>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent 
+                  <DropdownMenuContent
                     className="bg-white/95 backdrop-blur-xl border-slate-200 shadow-xl rounded-xl"
                     onMouseEnter={handleDropdownEnter}
                     onMouseLeave={handleDropdownLeave}
@@ -251,11 +250,10 @@ export default function Navigation() {
                       key={item.path}
                       href={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
-                        location === item.path
-                          ? "text-blue-700 bg-blue-50"
-                          : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
-                      }`}
+                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${location === item.path
+                        ? "text-blue-700 bg-blue-50"
+                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
+                        }`}
                     >
                       {item.name}
                     </Link>
@@ -272,11 +270,10 @@ export default function Navigation() {
                           key={subItem.path}
                           href={subItem.path}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                            location === subItem.path
-                              ? "text-blue-700 font-semibold bg-blue-50"
-                              : "text-slate-700 hover:text-blue-700 hover:bg-slate-100"
-                          }`}
+                          className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location === subItem.path
+                            ? "text-blue-700 font-semibold bg-blue-50"
+                            : "text-slate-700 hover:text-blue-700 hover:bg-slate-100"
+                            }`}
                         >
                           {subItem.name}
                         </Link>
@@ -290,11 +287,10 @@ export default function Navigation() {
                       key={item.path}
                       href={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
-                        location === item.path
-                          ? "text-blue-700 bg-blue-50"
-                          : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
-                      }`}
+                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${location === item.path
+                        ? "text-blue-700 bg-blue-50"
+                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
+                        }`}
                     >
                       {item.name}
                     </Link>
@@ -311,7 +307,7 @@ export default function Navigation() {
           </div>
         </div>
       </div>
-      
+
       {/* Extended Navy Blue Marquee Section */}
       <div className="bg-blue-900 py-1.5 w-full relative z-50">
         <div className="overflow-hidden whitespace-nowrap">
