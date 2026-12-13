@@ -48,7 +48,12 @@ export interface ProjectVideo {
   youtubeId: string;
   title: string;
   subtitle: string;
-  domain: "CleanTech & Water" | "Space & Embedded Optics" | "Environmental IoT" | "Autonomous AgriTech & Robotics";
+  domain:
+    | "CleanTech & Water"
+    | "Space & Embedded Optics"
+    | "Environmental IoT"
+    | "Autonomous AgriTech & Robotics"
+    | "Edge AI & Embedded Vision";
   duration: string;
   team: string;
   facultyMentors: string;
@@ -72,6 +77,21 @@ export interface HardwarePrototype {
 }
 
 const PROJECT_VIDEOS: ProjectVideo[] = [
+  {
+    id: "vid-classsense",
+    youtubeId: "mQFSAwmO7kY",
+    title: "ClassSense: Mood Detection Attendance System Using Raspberry Pi 5",
+    subtitle: "",
+    domain: "Edge AI & Embedded Vision",
+    duration: "Demo Video",
+    team: "Suman Sen, Sumi Ghosh, Koyel Ghosh, Prottoy Kundu, Paromita Dutta, Tanima Sadhukhan",
+    facultyMentors: "",
+    description: "",
+    highlights: [],
+    techStack: [],
+    impact: "",
+    featured: true,
+  },
   {
     id: "vid-aquamind",
     youtubeId: "g66RTGWSeRI",
@@ -263,6 +283,7 @@ const DOMAINS_LIST = [
   { id: "Space & Embedded Optics", label: "Space & Embedded Optics", icon: Rocket },
   { id: "Environmental IoT", label: "Environmental IoT", icon: Leaf },
   { id: "Autonomous AgriTech & Robotics", label: "AgriTech & Robotics", icon: Brain },
+  { id: "Edge AI & Embedded Vision", label: "Edge AI & Vision", icon: Cpu },
 ];
 
 export default function InnovationProjects() {
@@ -282,6 +303,7 @@ export default function InnovationProjects() {
         video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         video.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         video.techStack.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        video.team.toLowerCase().includes(searchQuery.toLowerCase()) ||
         video.domain.toLowerCase().includes(searchQuery.toLowerCase());
 
       const matchesDomain = selectedDomain === "all" || video.domain === selectedDomain;
@@ -333,6 +355,12 @@ export default function InnovationProjects() {
           badge: "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30",
           glow: "from-purple-500 to-indigo-600",
           icon: Brain,
+        };
+      case "Edge AI & Embedded Vision":
+        return {
+          badge: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30",
+          glow: "from-blue-500 to-indigo-600",
+          icon: Cpu,
         };
       default:
         return {
@@ -497,53 +525,63 @@ export default function InnovationProjects() {
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2 leading-snug">
                   {activeVideo.title}
                 </h3>
-                <p className="text-xs text-slate-400 font-medium mb-5">{activeVideo.subtitle}</p>
+                {activeVideo.subtitle && (
+                  <p className="text-xs text-slate-400 font-medium mb-5">{activeVideo.subtitle}</p>
+                )}
 
                 {/* Synopsis */}
-                <p className="text-sm text-slate-300 leading-relaxed mb-6 font-light">
-                  {activeVideo.description}
-                </p>
+                {activeVideo.description && (
+                  <p className="text-sm text-slate-300 leading-relaxed mb-6 font-light">
+                    {activeVideo.description}
+                  </p>
+                )}
 
                 {/* Key Technical Highlights */}
-                <div className="mb-6 space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Key Engineering Innovations
+                {activeVideo.highlights.length > 0 && (
+                  <div className="mb-6 space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Key Engineering Innovations
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-slate-300">
+                      {activeVideo.highlights.slice(0, 3).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-1.5 text-xs text-slate-300">
-                    {activeVideo.highlights.slice(0, 3).map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                )}
 
                 {/* Hardware & Software Tech Stack */}
-                <div className="mb-6">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                    <Cpu className="w-3.5 h-3.5 text-indigo-400" /> Technology & Sensor Stack
+                {activeVideo.techStack.length > 0 && (
+                  <div className="mb-6">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                      <Cpu className="w-3.5 h-3.5 text-indigo-400" /> Technology & Sensor Stack
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeVideo.techStack.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeVideo.techStack.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                )}
 
                 {/* Team & Mentors */}
-                <div className="pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1">
+                <div className="pt-4 mt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
                   <div>
-                    <strong className="text-slate-200">Innovators: </strong> {activeVideo.team}
+                    <strong className="text-slate-200">Team Members: </strong> {activeVideo.team}
                   </div>
-                  <div>
-                    <strong className="text-slate-200">Faculty Mentors: </strong> {activeVideo.facultyMentors}
-                  </div>
+                  {activeVideo.facultyMentors && (
+                    <div>
+                      <strong className="text-slate-200">Faculty Mentors: </strong> {activeVideo.facultyMentors}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -695,20 +733,28 @@ export default function InnovationProjects() {
                         {video.title}
                       </h3>
 
-                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">
-                        {video.description}
-                      </p>
+                      {video.description ? (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                          {video.description}
+                        </p>
+                      ) : (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                          <strong className="text-slate-800 dark:text-slate-200">Team Members:</strong> {video.team}
+                        </p>
+                      )}
 
-                      <div className="flex flex-wrap gap-1 mb-4">
-                        {video.techStack.slice(0, 3).map((t, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      {video.techStack.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mb-4">
+                          {video.techStack.slice(0, 3).map((t, idx) => (
+                            <span
+                              key={idx}
+                              className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     {/* Bottom Action Bar */}
@@ -943,17 +989,21 @@ export default function InnovationProjects() {
                   {lightboxVideo.title}
                 </DialogTitle>
 
-                <DialogDescription className="text-xs text-slate-400 mb-4">
-                  {lightboxVideo.subtitle}
-                </DialogDescription>
+                {lightboxVideo.subtitle && (
+                  <DialogDescription className="text-xs text-slate-400 mb-4">
+                    {lightboxVideo.subtitle}
+                  </DialogDescription>
+                )}
 
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  {lightboxVideo.description}
-                </p>
+                {lightboxVideo.description && (
+                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                    {lightboxVideo.description}
+                  </p>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
                   <div className="text-xs text-slate-400">
-                    <strong className="text-slate-200">Innovators:</strong> {lightboxVideo.team}
+                    <strong className="text-slate-200">Team Members:</strong> {lightboxVideo.team}
                   </div>
 
                   <div className="flex items-center gap-2">
