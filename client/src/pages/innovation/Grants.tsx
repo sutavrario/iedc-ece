@@ -78,6 +78,21 @@ export interface SponsoredProject {
 
 const RESEARCH_PROJECTS: SponsoredProject[] = [
   {
+    id: "grant-isro",
+    title: "Co-development and fabrication of Lunar Lander Hardware Simulation Setup with 2 Quadcopters and 6 WSN nodes",
+    pi: "Dr. Samiran Chattopadhyay, Prof. Subhabrata Banerjee",
+    supportingAgency: "ISRO Respond project in collaboration with Jadavpur University",
+    agencyType: "Government",
+    duration: "Ongoing",
+    status: "Sanctioned (Govt)",
+    domain: "Space & Aerospace Tech",
+    amount: "₹2.67 Lakhs",
+    amountValue: 267000,
+    abstract: "Collaborative ISRO Respond research initiative with Jadavpur University focused on co-developing and fabricating a Lunar Lander hardware simulation testbed integrating two quadcopters and six wireless sensor network (WSN) nodes.",
+    impact: "Advances hardware-in-the-loop planetary descent and autonomous multi-node wireless telemetry validation for space robotics.",
+    featured: true,
+  },
+  {
     id: "grant-01",
     title: "Next-Gen Smart Low Cost EV with Cutting-Edge Charging Technology",
     pi: "Prof. Rajib Ghosh (PI), Prof. Amit Kumar Das (Co-PI), Prof. Rintu Kumar Gayen (Co-PI), Prof. Mohidur Rahaman (Co-PI)",
@@ -495,12 +510,11 @@ export default function InnovationGrants() {
       // Domain filter
       const matchesDomain = selectedDomain === "all" || project.domain === selectedDomain;
 
-      // Agency filter
+      // Genre filter (Govt. vs In-house)
       const matchesAgency =
         selectedAgency === "all" ||
         (selectedAgency === "govt" && project.agencyType === "Government") ||
-        (selectedAgency === "mou" && project.agencyType === "Industry MoU") ||
-        (selectedAgency === "inst" && project.agencyType === "Institutional");
+        (selectedAgency === "inhouse" && project.agencyType !== "Government");
 
       return matchesSearch && matchesDomain && matchesAgency;
     });
@@ -767,8 +781,8 @@ export default function InnovationGrants() {
                 </div>
                 <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Sponsors</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">3 Ecosystems</div>
-              <p className="text-xs text-slate-300 mt-1">Govt WBDST, MoUs & IEM R&D</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">2 Genres</div>
+              <p className="text-xs text-slate-300 mt-1">Govt. (ISRO Respond) &amp; In-house R&amp;D</p>
             </div>
           </motion.div>
         </div>
@@ -896,16 +910,15 @@ export default function InnovationGrants() {
               )}
             </div>
 
-            {/* Sponsoring Agency Filter Pills */}
+            {/* Genre Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1 mr-1">
-                <Building2 className="w-3.5 h-3.5" /> Agency:
+                <Building2 className="w-3.5 h-3.5" /> Genre:
               </span>
               {[
-                { id: "all", label: "All Agencies" },
-                { id: "govt", label: "Govt (WBDST)" },
-                { id: "mou", label: "Industry MoUs" },
-                { id: "inst", label: "IEM Institutional" },
+                { id: "all", label: "All Projects" },
+                { id: "govt", label: "Govt." },
+                { id: "inhouse", label: "In-house" },
               ].map((agency) => (
                 <button
                   key={agency.id}
@@ -1024,113 +1037,164 @@ export default function InnovationGrants() {
         </div>
 
         {/* ========================================================================= */}
-        {/* 5. VIEW MODES: CARDS GRID VIEW */}
+        {/* 5. VIEW MODES: CARDS GRID VIEW (GOVT. & IN-HOUSE GENRES) */}
         {/* ========================================================================= */}
         {viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence>
-              {filteredProjects.map((project) => {
-                const domainMeta = getDomainStyle(project.domain);
-                const DomainIcon = domainMeta.icon;
+          (() => {
+            const govtProjects = filteredProjects.filter((p) => p.agencyType === "Government");
+            const inHouseProjects = filteredProjects.filter((p) => p.agencyType !== "Government");
 
-                return (
-                  <motion.div
-                    key={project.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.25 }}
-                    className="group relative flex flex-col justify-between bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
-                  >
-                    {/* Top Accent Strip */}
-                    <div className={`h-1.5 w-full bg-gradient-to-r ${domainMeta.accent}`} />
+            const renderProjectCard = (project: SponsoredProject) => {
+              const domainMeta = getDomainStyle(project.domain);
+              const DomainIcon = domainMeta.icon;
 
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        {/* Domain Tag & Status */}
-                        <div className="flex items-center justify-between gap-2 mb-3">
-                          <Badge variant="outline" className={`text-xs font-medium ${domainMeta.badge}`}>
-                            <DomainIcon className="w-3 h-3 mr-1.5" />
-                            {project.domain}
-                          </Badge>
-                          {getStatusBadge(project.status)}
-                        </div>
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  className="group relative flex flex-col justify-between bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+                >
+                  {/* Top Accent Strip */}
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${domainMeta.accent}`} />
 
-                        {/* Title */}
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-3 mb-4 leading-snug">
-                          {project.title}
-                        </h3>
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      {/* Domain Tag & Status */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <Badge variant="outline" className={`text-xs font-medium ${domainMeta.badge}`}>
+                          <DomainIcon className="w-3 h-3 mr-1.5" />
+                          {project.domain}
+                        </Badge>
+                        {getStatusBadge(project.status)}
+                      </div>
 
-                        {/* Valuation Banner */}
-                        <div className="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
-                              ₹
-                            </div>
-                            <div>
-                              <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Grant Valuation</div>
-                              <div className="text-sm font-bold text-slate-900 dark:text-white">{project.amount}</div>
-                            </div>
+                      {/* Title */}
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-3 mb-4 leading-snug">
+                        {project.title}
+                      </h3>
+
+                      {/* Valuation Banner */}
+                      <div className="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
+                            ₹
                           </div>
-                          <div className="text-right">
-                            <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Tenure</div>
-                            <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">{project.duration}</div>
+                          <div>
+                            <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Grant Valuation</div>
+                            <div className="text-sm font-bold text-slate-900 dark:text-white">{project.amount}</div>
                           </div>
                         </div>
-
-                        {/* Investigators & Agency */}
-                        <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-4">
-                          <div className="flex items-start gap-2">
-                            <Users className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                            <div>
-                              <span className="font-semibold text-slate-800 dark:text-slate-200">Investigators: </span>
-                              <span className="line-clamp-2">{project.pi}</span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-start gap-2">
-                            <Building2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                            <div>
-                              <span className="font-semibold text-slate-800 dark:text-slate-200">Sponsor: </span>
-                              <span className="line-clamp-1">{project.supportingAgency}</span>
-                            </div>
-                          </div>
+                        <div className="text-right">
+                          <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Tenure</div>
+                          <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">{project.duration}</div>
                         </div>
                       </div>
 
-                      {/* Card Bottom Actions */}
-                      <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                        <Button
-                          onClick={() => setSelectedProject(project)}
-                          variant="default"
-                          size="sm"
-                          className="flex-1 text-xs font-semibold bg-slate-900 hover:bg-blue-600 text-white dark:bg-slate-800 dark:hover:bg-blue-600 shadow-sm"
-                        >
-                          View Full Dossier
-                        </Button>
+                      {/* Investigators & Agency */}
+                      <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-4">
+                        <div className="flex items-start gap-2">
+                          <Users className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                          <div>
+                            <span className="font-semibold text-slate-800 dark:text-slate-200">Investigators: </span>
+                            <span className="line-clamp-2">{project.pi}</span>
+                          </div>
+                        </div>
 
-                        <Button
-                          onClick={() => handleCopyCitation(project)}
-                          variant="outline"
-                          size="icon"
-                          title="Copy Academic Citation"
-                          aria-label="Copy Academic Citation"
-                          className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
-                        >
-                          {copiedId === project.id ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-500" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5 text-slate-500" />
-                          )}
-                        </Button>
+                        <div className="flex items-start gap-2">
+                          <Building2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                          <div>
+                            <span className="font-semibold text-slate-800 dark:text-slate-200">Sponsor: </span>
+                            <span className="line-clamp-1">{project.supportingAgency}</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
+
+                    {/* Card Bottom Actions */}
+                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                      <Button
+                        onClick={() => setSelectedProject(project)}
+                        variant="default"
+                        size="sm"
+                        className="flex-1 text-xs font-semibold bg-slate-900 hover:bg-blue-600 text-white dark:bg-slate-800 dark:hover:bg-blue-600 shadow-sm"
+                      >
+                        View Full Dossier
+                      </Button>
+
+                      <Button
+                        onClick={() => handleCopyCitation(project)}
+                        variant="outline"
+                        size="icon"
+                        title="Copy Academic Citation"
+                        aria-label="Copy Academic Citation"
+                        className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
+                      >
+                        {copiedId === project.id ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5 text-slate-500" />
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            };
+
+            return (
+              <div className="space-y-12">
+                {govtProjects.length > 0 && (
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-700 text-white text-xs font-bold">
+                          1
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                          Govt. Sponsored Research
+                        </h3>
+                        <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-xs font-bold">
+                          {govtProjects.length} {govtProjects.length === 1 ? "Project" : "Projects"}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <AnimatePresence>
+                        {govtProjects.map(renderProjectCard)}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                )}
+
+                {inHouseProjects.length > 0 && (
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-bold">
+                          2
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                          In-house Sponsored Research
+                        </h3>
+                        <Badge className="bg-blue-100 text-blue-800 border-blue-200 text-xs font-bold">
+                          {inHouseProjects.length} {inHouseProjects.length === 1 ? "Project" : "Projects"}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <AnimatePresence>
+                        {inHouseProjects.map(renderProjectCard)}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()
         ) : (
           /* ========================================================================= */
           /* 6. VIEW MODES: AUDITED DATA TABLE VIEW */
