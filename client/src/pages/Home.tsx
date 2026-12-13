@@ -83,9 +83,13 @@ const opportunities = {
     { id: 3, title: "Renewable Energy Grid", provider: "DST", amount: "₹75L", date: "Sep 2024" },
   ],
   internships: [
-    { id: 1, role: "Software Eng Intern", company: "TechNova", duration: "6 Months", location: "Remote" },
-    { id: 2, role: "Data Science Intern", company: "AI Labs", duration: "3 Months", location: "On-site" },
-    { id: 3, role: "Hardware Design", company: "IoT Systems", duration: "6 Months", location: "Hybrid" },
+    {
+      id: 1,
+      role: "Winter Internship 2026",
+      company: "IEDC ECE",
+      duration: "Registration Closed",
+      location: "Starting from 14th December, 2026",
+    },
   ]
 };
 
@@ -452,29 +456,29 @@ export default function Home() {
 
                 <div className="flex flex-col gap-4 flex-grow relative z-10 min-h-[260px]">
                   {/* Coming Soon Overlay */}
-                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/60 backdrop-blur-sm rounded-2xl p-4">
-                    <div className="transform -rotate-6 bg-white px-5 sm:px-8 py-2.5 sm:py-3 border-4 border-teal-500 rounded-2xl shadow-[0_10px_40px_rgba(20,184,166,0.3)] sm:scale-110">
-                      <span className="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-700 tracking-[0.15em] sm:tracking-[0.2em] uppercase">Coming Soon</span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-4 flex-grow opacity-40 select-none pointer-events-none" aria-hidden="true">
-                    {displayOpportunities.internships.slice(0, 5).map((item: any) => (
-                      <div key={item.id} className="group/item p-4 sm:p-5 rounded-2xl bg-slate-50 border border-transparent">
-                        <div className="flex justify-between items-start gap-2 mb-3">
-                          <h4 className="font-bold text-slate-800 text-base sm:text-lg line-clamp-1 pr-2">{item.role}</h4>
-                          <span className="text-teal-700 font-black bg-teal-100/50 px-3 py-1 rounded-full text-xs whitespace-nowrap border border-teal-200/50">{item.duration}</span>
-                        </div>
-                        <div className="flex justify-between items-center mt-2">
-                          <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center text-xs font-black text-slate-600 shadow-inner">{item.company.charAt(0)}</div>
-                            <span className="font-bold text-slate-600 text-sm">{item.company}</span>
-                          </div>
-                          <span className="text-xs font-bold text-slate-600 uppercase tracking-widest">{item.location}</span>
-                        </div>
+                <div className="flex flex-col gap-4 flex-grow">
+                  {displayOpportunities.internships.slice(0, 5).map((item: any) => (
+                    <div key={item.id} className="group/item p-4 sm:p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200/70 hover:border-teal-200 transition-all duration-300">
+                      <div className="flex justify-between items-start gap-2 mb-3">
+                        <h4 className="font-bold text-slate-800 text-base sm:text-lg pr-2">{item.role}</h4>
+                        <span className="text-rose-700 font-bold bg-rose-50 px-3 py-1 rounded-full text-xs whitespace-nowrap border border-rose-200">
+                          {item.duration}
+                        </span>
                       </div>
-                    ))}
-                  </div>
+                      <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-black text-teal-800 shadow-inner">
+                            {item.company?.charAt(0) || "I"}
+                          </div>
+                          <span className="font-bold text-slate-700 text-sm">{item.company}</span>
+                        </div>
+                        <span className="text-xs font-semibold text-slate-600">
+                          {item.location}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
                 </div>
 
                 <Dialog>
@@ -485,21 +489,27 @@ export default function Home() {
                   </DialogTrigger>
                   <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
                     <DialogHeader>
-                      <DialogTitle className="text-xl sm:text-2xl font-black text-slate-800 mb-4">All Internships (Coming Soon)</DialogTitle>
+                      <DialogTitle className="text-xl sm:text-2xl font-black text-slate-800 mb-4">All Internships</DialogTitle>
                     </DialogHeader>
-                    <div className="flex flex-col gap-4 opacity-40 select-none pointer-events-none">
+                    <div className="flex flex-col gap-4">
                       {displayOpportunities.internships.map((item: any) => (
-                        <div key={item.id} className="group/item p-4 sm:p-5 rounded-2xl bg-slate-50 border border-transparent">
+                        <div key={item.id} className="group/item p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
                           <div className="flex justify-between items-start gap-2 mb-3">
-                            <h4 className="font-bold text-slate-800 text-base sm:text-lg line-clamp-1 pr-2">{item.role}</h4>
-                            <span className="text-teal-700 font-black bg-teal-100/50 px-3 py-1 rounded-full text-xs whitespace-nowrap border border-teal-200/50">{item.duration}</span>
+                            <h4 className="font-bold text-slate-800 text-base sm:text-lg pr-2">{item.role}</h4>
+                            <span className="text-rose-700 font-bold bg-rose-50 px-3 py-1 rounded-full text-xs whitespace-nowrap border border-rose-200">
+                              {item.duration}
+                            </span>
                           </div>
-                          <div className="flex justify-between items-center mt-2">
+                          <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
                             <div className="flex items-center gap-2">
-                              <div className="w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center text-xs font-black text-slate-600 shadow-inner">{item.company.charAt(0)}</div>
-                              <span className="font-bold text-slate-600 text-sm">{item.company}</span>
+                              <div className="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-black text-teal-800 shadow-inner">
+                                {item.company?.charAt(0) || "I"}
+                              </div>
+                              <span className="font-bold text-slate-700 text-sm">{item.company}</span>
                             </div>
-                            <span className="text-xs font-bold text-slate-600 uppercase tracking-widest">{item.location}</span>
+                            <span className="text-xs font-semibold text-slate-600">
+                              {item.location}
+                            </span>
                           </div>
                         </div>
                       ))}

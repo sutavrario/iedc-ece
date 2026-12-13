@@ -294,7 +294,7 @@ export function InstallAppButton({ variant = "footer", onAction }: InstallAppBut
       <button
         type="button"
         onClick={handleClick}
-        className="mt-4 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm shadow-lg transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="lg:hidden mt-4 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm shadow-lg transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <Download className="w-4 h-4" />
         <span>Download App</span>
@@ -307,7 +307,7 @@ export function InstallAppButton({ variant = "footer", onAction }: InstallAppBut
       <button
         type="button"
         onClick={handleClick}
-        className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="lg:hidden w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         {isStandalone ? <CheckCircle2 className="w-4 h-4" /> : <Smartphone className="w-4 h-4" />}
         <span>{isStandalone ? "App Installed" : "Download App"}</span>
@@ -319,7 +319,7 @@ export function InstallAppButton({ variant = "footer", onAction }: InstallAppBut
     <button
       type="button"
       onClick={handleClick}
-      className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+      className="lg:hidden mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
     >
       {isStandalone ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Download className="w-4 h-4" />}
       <span>{isStandalone ? "App Installed" : "Download App"}</span>
