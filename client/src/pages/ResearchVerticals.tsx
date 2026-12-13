@@ -83,7 +83,7 @@ export default function ResearchVerticals() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans selection:bg-blue-200">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-slate-950">
+      <section className="relative pt-14 pb-16 sm:pt-20 sm:pb-20 overflow-hidden bg-slate-950">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-1/2 -right-1/4 w-[1000px] h-[1000px] rounded-full bg-gradient-to-b from-blue-600/20 to-purple-600/10 blur-3xl" />
           <div className="absolute -bottom-1/2 -left-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-t from-emerald-600/20 to-teal-600/10 blur-3xl" />
@@ -101,7 +101,7 @@ export default function ResearchVerticals() {
               <span>Explore our technological focus areas</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-slate-400 mb-8 tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-slate-400 mb-6 sm:mb-8 tracking-tight">
               Research Verticals
             </h1>
             
@@ -190,8 +190,8 @@ export default function ResearchVerticals() {
                     
                     <div className="mt-auto space-y-6">
                       <div>
-                        <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4 flex items-center gap-2">
-                          <Zap className="w-3 h-3 text-amber-500" /> Core Focus
+                        <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 mb-4 flex items-center gap-2">
+                          <Zap className="w-3 h-3 text-amber-600" /> Core Focus
                         </h4>
                         <ul className="space-y-3">
                           {vertical.focusAreas.map((area, i) => (
@@ -204,8 +204,8 @@ export default function ResearchVerticals() {
                       </div>
                       
                       <div className="pt-6 border-t border-slate-100">
-                        <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-2">Outcomes</h4>
-                        <p className="text-sm text-slate-500 font-medium">{vertical.examples}</p>
+                        <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 mb-2">Outcomes</h4>
+                        <p className="text-sm text-slate-600 font-medium">{vertical.examples}</p>
                       </div>
                     </div>
                   </div>
@@ -225,14 +225,14 @@ export default function ResearchVerticals() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="rounded-[3rem] bg-slate-950 text-white shadow-2xl overflow-hidden relative border border-slate-800"
+            className="rounded-3xl sm:rounded-[3rem] bg-slate-950 text-white shadow-2xl overflow-hidden relative border border-slate-800"
           >
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-600/20 rounded-full blur-[80px] translate-y-1/3 -translate-x-1/4"></div>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 relative z-10">
-              <div className="lg:col-span-2 p-10 md:p-16 lg:p-20">
+              <div className="lg:col-span-2 p-6 sm:p-10 md:p-16 lg:p-20">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-4 py-2 text-sm font-bold text-blue-200 mb-8 backdrop-blur-sm">
                   <ArrowRight className="w-4 h-4" />
                   Research Roadmap
@@ -262,7 +262,7 @@ export default function ResearchVerticals() {
                 </div>
               </div>
 
-              <div className="bg-black/20 border-t lg:border-t-0 lg:border-l border-white/10 p-10 md:p-16 flex flex-col justify-center backdrop-blur-xl">
+              <div className="bg-black/20 border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-10 md:p-16 flex flex-col justify-center backdrop-blur-xl">
                 <h3 className="text-2xl font-bold mb-8 text-white">Related Resources</h3>
                 <ul className="space-y-4 text-slate-300">
                   {[
@@ -271,13 +271,14 @@ export default function ResearchVerticals() {
                     { icon: Rocket, text: "Innovation showcases", to: "/innovation" }
                   ].map((link, idx) => (
                     <li key={idx}>
-                      <Link href={link.to}>
-                        <a className="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/10 transition-colors group cursor-pointer">
-                          <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors shrink-0">
-                            <link.icon className="w-5 h-5 text-blue-400" />
-                          </div>
-                          <span className="font-medium group-hover:text-white transition-colors text-lg">{link.text}</span>
-                        </a>
+                      <Link
+                        href={link.to}
+                        className="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/10 transition-colors group cursor-pointer"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors shrink-0">
+                          <link.icon className="w-5 h-5 text-blue-400" />
+                        </div>
+                        <span className="font-medium group-hover:text-white transition-colors text-lg">{link.text}</span>
                       </Link>
                     </li>
                   ))}

@@ -88,11 +88,11 @@ const eventsByYear = {
 const getCategoryColor = (category: string) => {
   switch (category.toLowerCase()) {
     case 'summit': return 'bg-iedc-blue';
-    case 'workshop': return 'bg-green-600';
-    case 'competition': return 'bg-purple-600';
-    case 'symposium': return 'bg-orange-600';
-    case 'celebration': return 'bg-cyan-600';
-    default: return 'bg-gray-600';
+    case 'workshop': return 'bg-green-700';
+    case 'competition': return 'bg-purple-700';
+    case 'symposium': return 'bg-orange-700';
+    case 'celebration': return 'bg-cyan-700';
+    default: return 'bg-gray-700';
   }
 };
 
@@ -108,14 +108,14 @@ export default function EventsOverview() {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Section */}
-      <section className="pt-24 pb-12 bg-white relative overflow-hidden">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 bg-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-pulse"></div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.h1 
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 100 }}
-            className="text-5xl md:text-7xl font-extrabold mb-6 text-slate-900 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 text-slate-900 tracking-tight"
           >
             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-blue-600">Events</span>
           </motion.h1>
@@ -123,7 +123,7 @@ export default function EventsOverview() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1, type: "spring", stiffness: 100 }}
-            className="text-xl md:text-2xl text-slate-600 font-medium max-w-3xl mx-auto mb-8 leading-relaxed"
+            className="text-lg sm:text-xl md:text-2xl text-slate-600 font-medium max-w-3xl mx-auto mb-8 leading-relaxed"
           >
             Fostering innovation, entrepreneurship, and collaboration through impactful events
           </motion.p>
@@ -161,7 +161,7 @@ export default function EventsOverview() {
                   {events.map((event) => (
                     <motion.div key={event.id} variants={itemVariants}>
                       <Card className="bg-white border border-blue-50/50 shadow-[0_0_30px_rgba(30,58,138,0.06)] rounded-[1.5rem] h-full hover:shadow-[0_0_50px_rgba(30,58,138,0.12)] hover:-translate-y-2 transition-all duration-300 flex flex-col group">
-                        <CardContent className="p-8 flex flex-col h-full">
+                        <CardContent className="p-5 sm:p-6 xl:p-8 flex flex-col h-full">
                           <div className="flex justify-between items-start mb-6 gap-2">
                             <Badge className={`${getCategoryColor(event.category)} text-white px-3 py-1 text-xs font-semibold rounded-full shadow-sm`}>
                               {event.category}
@@ -205,8 +205,8 @@ export default function EventsOverview() {
                               </Link>
                             ) : (
                               <div className="flex items-center justify-center p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <Sparkles className="h-4 w-4 mr-2 text-slate-400" />
-                                <span className="text-sm font-medium text-slate-500">More details coming soon</span>
+                                <Sparkles className="h-4 w-4 mr-2 text-slate-600" />
+                                <span className="text-sm font-medium text-slate-600">More details coming soon</span>
                               </div>
                             )}
                           </div>
@@ -249,7 +249,7 @@ export default function EventsOverview() {
                 <Calendar className="h-10 w-10 text-blue-900 group-hover:scale-110 transition-transform duration-500" />
               </div>
               <h3 className="text-xl font-bold text-slate-800 mb-3">Regular Events</h3>
-              <p className="text-slate-500 font-medium">Monthly workshops and quarterly competitions</p>
+              <p className="text-slate-600 font-medium">Monthly workshops and quarterly competitions</p>
             </motion.div>
             
             <motion.div variants={itemVariants} className="text-center group">
@@ -257,7 +257,7 @@ export default function EventsOverview() {
                 <Users className="h-10 w-10 text-blue-900 group-hover:scale-110 transition-transform duration-500" />
               </div>
               <h3 className="text-xl font-bold text-slate-800 mb-3">Community</h3>
-              <p className="text-slate-500 font-medium">Connect with fellow entrepreneurs and innovators</p>
+              <p className="text-slate-600 font-medium">Connect with fellow entrepreneurs and innovators</p>
             </motion.div>
             
             <motion.div variants={itemVariants} className="text-center group">
@@ -265,7 +265,7 @@ export default function EventsOverview() {
                 <MapPin className="h-10 w-10 text-blue-900 group-hover:scale-110 transition-transform duration-500" />
               </div>
               <h3 className="text-xl font-bold text-slate-800 mb-3">Multiple Venues</h3>
-              <p className="text-slate-500 font-medium">Events across our campuses and partner locations</p>
+              <p className="text-slate-600 font-medium">Events across our campuses and partner locations</p>
             </motion.div>
           </motion.div>
         </div>

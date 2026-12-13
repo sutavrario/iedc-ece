@@ -6,7 +6,7 @@ import iedcLogo from "@assets/IEDC_Logo_1753773593525.png";
 import iemLogo from "@assets/iem_logo_1754317566104.png";
 import uemLogo from "@assets/uem_logo_1754317566102.png";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,7 +74,7 @@ export default function Navigation() {
     return (
       <Link key={item.path} href={item.path}>
         <div
-          className="relative px-5 py-2.5 rounded-full cursor-pointer transition-colors duration-300"
+          className="relative px-2.5 xl:px-4 py-2 rounded-full cursor-pointer transition-colors duration-300 whitespace-nowrap"
           onMouseEnter={() => {
             setHoveredPath(item.path);
             if (isDropdownOpenRef.current) {
@@ -91,7 +91,7 @@ export default function Navigation() {
             />
           )}
           <span
-            className={`relative z-10 text-base font-bold transition-colors ${
+            className={`relative z-10 text-sm xl:text-base font-bold transition-colors ${
               isActive || isHovered
                 ? "text-blue-700 font-extrabold"
                 : "text-gray-900 dark:text-gray-100"
@@ -120,29 +120,29 @@ export default function Navigation() {
         stiffness: 80, 
         damping: 15 
       }}
-      className={`mx-4 lg:mx-auto max-w-7xl backdrop-blur-md border border-blue-900/30 transition-all duration-500 shadow-[0_0_50px_rgba(30,58,138,0.8)] overflow-hidden ${
+      className={`mx-2 sm:mx-4 xl:mx-auto max-w-7xl backdrop-blur-md border border-blue-900/30 transition-all duration-500 shadow-[0_0_50px_rgba(30,58,138,0.8)] overflow-hidden ${
         isHome 
-          ? "bg-white rounded-b-[2.5rem] rounded-t-none mt-0 border-t-0" 
-          : "bg-white/20 rounded-2xl mt-2"
+          ? "bg-white rounded-b-[1.75rem] sm:rounded-b-[2.5rem] rounded-t-none mt-0 border-t-0" 
+          : "bg-white/90 rounded-2xl mt-1 sm:mt-2"
       }`}
     >
-      <div className="px-6 sm:px-8 lg:px-10 py-1">
-        <div className="flex justify-between items-center h-20">
+      <div className="px-3 sm:px-6 lg:px-6 xl:px-10 py-1">
+        <div className="flex justify-between items-center h-16 sm:h-18 lg:h-20">
           {/* IEM Logo - Left */}
           <div className="flex-shrink-0">
-            <div className="flex items-center">
+            <Link href="/" className="flex items-center" aria-label="IEDC ECE Home">
               <img
                 src={iemLogo}
                 alt="IEM Logo"
-                className="h-20 w-auto object-contain"
+                className="h-12 sm:h-16 lg:h-16 xl:h-20 w-auto object-contain"
               />
-            </div>
+            </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
+          {/* Desktop Navigation (iPad landscape 1024px+ and Desktop) */}
+          <div className="hidden lg:block">
             <div
-              className="ml-10 flex items-baseline space-x-2"
+              className="ml-3 xl:ml-8 flex items-center space-x-0.5 xl:space-x-2"
               onMouseLeave={handleNavLeave}
             >
               {/* Home, About, People */}
@@ -154,7 +154,7 @@ export default function Navigation() {
                 onMouseLeave={handleDropdownLeave}
               >
                 <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
-                  <DropdownMenuTrigger className="relative px-5 py-2.5 rounded-full cursor-pointer transition-colors duration-300 flex items-center outline-none">
+                  <DropdownMenuTrigger className="relative px-2.5 xl:px-4 py-2 rounded-full cursor-pointer transition-colors duration-300 flex items-center outline-none whitespace-nowrap">
                     {showDropdownPill && (
                       <motion.div
                         layoutId="nav-pill"
@@ -163,7 +163,7 @@ export default function Navigation() {
                       />
                     )}
                     <span
-                      className={`relative z-10 text-base font-bold flex items-center transition-colors ${
+                      className={`relative z-10 text-sm xl:text-base font-bold flex items-center transition-colors ${
                         isDropdownActive || isDropdownHovered
                           ? "text-blue-700 font-extrabold"
                           : "text-gray-900 dark:text-gray-100"
@@ -174,16 +174,17 @@ export default function Navigation() {
                     </span>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent 
-                    className="glass border-white/20 shadow-xl rounded-xl"
+                    className="bg-white/95 backdrop-blur-xl border-slate-200 shadow-xl rounded-xl"
                     onMouseEnter={handleDropdownEnter}
                     onMouseLeave={handleDropdownLeave}
                   >
                     {innovationSubItems.map((subItem) => (
                       <DropdownMenuItem
                         key={subItem.path}
-                        className="hover:bg-white/30 dark:hover:bg-black/30 rounded-lg cursor-pointer"
+                        asChild
+                        className="hover:bg-blue-50 rounded-lg cursor-pointer"
                       >
-                        <Link href={subItem.path} className="w-full">
+                        <Link href={subItem.path} className="w-full font-medium text-slate-800">
                           {subItem.name}
                         </Link>
                       </DropdownMenuItem>
@@ -197,58 +198,72 @@ export default function Navigation() {
             </div>
           </div>
 
-          {/* UEM Logo - Right (Desktop) */}
-          <div className="hidden md:block flex-shrink-0">
+          {/* UEM Logo - Right (Desktop & iPad landscape) */}
+          <div className="hidden lg:block flex-shrink-0">
             <div className="flex items-center">
               <img
                 src={uemLogo}
                 alt="UEM Logo"
-                className="h-16 w-auto object-contain"
+                className="h-12 xl:h-16 w-auto object-contain"
               />
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile & Tablet Portrait controls (Phone & iPad portrait <1024px) */}
+          <div className="lg:hidden flex items-center gap-2 sm:gap-3">
+            <img
+              src={uemLogo}
+              alt="UEM Logo"
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="iedc-gray">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                  className="iedc-gray h-11 w-11 rounded-xl hover:bg-blue-50"
+                >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-64 glass border-l border-white/20">
-                <div className="flex flex-col space-y-4 mt-8">
+              <SheetContent side="right" className="w-72 sm:w-80 bg-white/95 backdrop-blur-xl border-l border-slate-200 text-slate-900 overflow-y-auto">
+                <SheetHeader className="sr-only">
+                  <SheetTitle>Navigation Menu</SheetTitle>
+                  <SheetDescription>Main navigation links for IEDC ECE</SheetDescription>
+                </SheetHeader>
+                <div className="flex flex-col space-y-2 mt-8 pb-8">
                   {/* Home, About, People */}
                   {navigationItems.slice(0, 3).map((item) => (
                     <Link
                       key={item.path}
                       href={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2 rounded-full text-base font-medium transition-colors ${
+                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
                         location === item.path
-                          ? "text-blue-600 font-semibold bg-blue-500/10"
-                          : "text-gray-700 hover:text-blue-600 hover:bg-black/5"
+                          ? "text-blue-700 bg-blue-50"
+                          : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
                       }`}
                     >
                       {item.name}
                     </Link>
                   ))}
 
-                  {/* Innovation & Research Section for Mobile */}
+                  {/* Innovation & Research Section for Mobile & iPad */}
                   <div className="px-3 py-2">
-                    <div className="text-base font-medium text-gray-800 mb-2 px-1">
+                    <div className="text-base font-bold text-slate-900 mb-2 px-1">
                       Innovation & Research
                     </div>
-                    <div className="pl-4 space-y-2 border-l-2 border-gray-200">
+                    <div className="pl-3 space-y-1 border-l-2 border-blue-200">
                       {innovationSubItems.map((subItem) => (
                         <Link
                           key={subItem.path}
                           href={subItem.path}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`block px-2 py-1 rounded-md text-sm transition-colors ${
+                          className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                             location === subItem.path
-                              ? "text-blue-600 font-semibold bg-blue-500/10"
-                              : "text-gray-600 hover:text-blue-600 hover:bg-black/5"
+                              ? "text-blue-700 font-semibold bg-blue-50"
+                              : "text-slate-700 hover:text-blue-700 hover:bg-slate-100"
                           }`}
                         >
                           {subItem.name}
@@ -263,10 +278,10 @@ export default function Navigation() {
                       key={item.path}
                       href={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-2 rounded-full text-base font-medium transition-colors ${
+                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
                         location === item.path
-                          ? "text-blue-600 font-semibold bg-blue-500/10"
-                          : "text-gray-700 hover:text-blue-600 hover:bg-black/5"
+                          ? "text-blue-700 bg-blue-50"
+                          : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
                       }`}
                     >
                       {item.name}
@@ -282,7 +297,7 @@ export default function Navigation() {
       {/* Extended Navy Blue Marquee Section */}
       <div className="bg-blue-900 py-1.5 w-full relative z-50">
         <div className="overflow-hidden whitespace-nowrap">
-          <div className="animate-marquee text-white text-sm font-semibold tracking-wider">
+          <div className="animate-marquee text-white text-xs sm:text-sm font-semibold tracking-wider">
             Welcome to the Innovation and Entrepreneurship Department of ECE, IEM SALTLAKE, KOLKATA.
           </div>
         </div>

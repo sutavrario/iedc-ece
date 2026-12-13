@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer className="bg-iedc-gray text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-4">
               <img 
@@ -38,20 +38,38 @@ export default function Footer() {
               />
               <div>
                 <div className="text-lg font-bold">IEDC</div>
-                <div className="text-xs text-gray-400">IEM Salt Lake</div>
+                <div className="text-xs text-gray-300">IEM Salt Lake</div>
               </div>
             </div>
             <p className="text-gray-300 mb-4">
               Innovation and Entrepreneurship Development Center at IEM Salt Lake, fostering innovation and entrepreneurship since 2023.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="IEDC on Twitter"
+                className="text-gray-300 hover:text-white transition-colors p-1.5 -m-1.5"
+              >
                 <FaTwitter className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="IEDC on Facebook"
+                className="text-gray-300 hover:text-white transition-colors p-1.5 -m-1.5"
+              >
                 <FaFacebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a
+                href="https://www.linkedin.com/company/iem-iedc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="IEDC on LinkedIn"
+                className="text-gray-300 hover:text-white transition-colors p-1.5 -m-1.5"
+              >
                 <FaLinkedin className="h-5 w-5" />
               </a>
             </div>
@@ -62,14 +80,14 @@ export default function Footer() {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.path}>
-                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors">
+                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors inline-block py-0.5">
                     {link.name}
                   </Link>
                 </li>
               ))}
               {moreLinks.map((link) => (
                 <li key={link.path}>
-                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors">
+                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors inline-block py-0.5">
                     {link.name}
                   </Link>
                 </li>
@@ -77,12 +95,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-2">
             <h3 className="text-lg font-semibold mb-4">Innovation & Research</h3>
-            <ul className="grid grid-cols-2 gap-2">
+            <ul className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2">
               {innovationLinks.map((link) => (
                 <li key={link.path}>
-                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href={link.path} className="text-gray-300 hover:text-white transition-colors text-sm inline-block py-0.5">
                     {link.name}
                   </Link>
                 </li>

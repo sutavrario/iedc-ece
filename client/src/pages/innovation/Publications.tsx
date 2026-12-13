@@ -33,7 +33,7 @@ export default function InnovationPublications() {
   return (
     <div className="min-h-screen bg-gray-50/50">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 text-white relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500 rounded-full blur-[128px] opacity-20"></div>
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-500 rounded-full blur-[128px] opacity-20"></div>
@@ -47,10 +47,10 @@ export default function InnovationPublications() {
             <div className="inline-flex items-center justify-center p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-white/20">
               <BookOpen className="w-8 h-8 text-indigo-300" />
             </div>
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
               Research Publications
             </h1>
-            <p className="text-xl md:text-2xl text-indigo-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-indigo-100/80 max-w-3xl mx-auto font-light leading-relaxed">
               Explore our academic contributions, cutting-edge research, and published works advancing the frontiers of technology.
             </p>
           </motion.div>

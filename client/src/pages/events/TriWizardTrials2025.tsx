@@ -55,10 +55,10 @@ export default function TriWizardTrials2025() {
           <Badge className="mb-6 bg-amber-400 text-purple-900 px-6 py-2 text-lg font-bold">
             ✨ AI Challenge 2025
           </Badge>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6">
             The Triwizard Trials
           </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
             A Hogwarts-Inspired AI Challenge – Where Magic Meets Machine Learning
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-lg">

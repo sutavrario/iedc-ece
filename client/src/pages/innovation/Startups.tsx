@@ -32,10 +32,10 @@ export default function InnovationStartups() {
             <div className="inline-flex items-center justify-center p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-white/20">
               <Rocket className="w-8 h-8 text-blue-300" />
             </div>
-            <h1 className="text-5xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
               Incubated Startups
             </h1>
-            <p className="text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed">
               Discover the next-generation companies born from our innovation ecosystem.
             </p>
           </motion.div>
@@ -56,26 +56,26 @@ export default function InnovationStartups() {
                 <div className="relative group rounded-[2.5rem] p-1 bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400 transition-all duration-500 shadow-xl hover:shadow-2xl hover:shadow-indigo-500/20">
                   <div className="absolute inset-0 bg-gradient-to-br from-white/60 to-white/20 rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"></div>
                   
-                  <div className="relative h-full bg-white/80 backdrop-blur-2xl rounded-[2.25rem] p-8 md:p-12 overflow-hidden border border-white/50 z-10">
+                  <div className="relative h-full bg-white/80 backdrop-blur-2xl rounded-[2rem] sm:rounded-[2.25rem] p-5 sm:p-8 md:p-12 overflow-hidden border border-white/50 z-10">
                     
                     {/* Decorative Background Elements */}
                     <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-700 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
                       <Sparkles className="w-64 h-64 text-indigo-900" />
                     </div>
 
-                    <div className="flex flex-col md:flex-row gap-8 items-start md:items-center relative z-20">
+                    <div className="flex flex-col md:flex-row gap-6 sm:gap-8 items-start md:items-center relative z-20">
                       
                       {/* Left: Logo/Icon Placeholder */}
-                      <div className={`w-32 h-32 md:w-48 md:h-48 rounded-3xl bg-gradient-to-br ${startup.color} flex-shrink-0 flex items-center justify-center shadow-lg shadow-indigo-500/30 transform group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-500 border-4 border-white`}>
-                        <span className="text-4xl md:text-5xl font-black text-white text-center leading-tight shadow-sm">
+                      <div className={`w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${startup.color} flex-shrink-0 flex items-center justify-center shadow-lg shadow-indigo-500/30 transform group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-500 border-4 border-white`}>
+                        <span className="text-2xl sm:text-4xl md:text-5xl font-black text-white text-center leading-tight shadow-sm">
                           {startup.name.split(' ').map(w => w[0]).join('')}
                         </span>
                       </div>
 
                       {/* Right: Content */}
                       <div className="flex-1 w-full">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-4">
-                          <h2 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-indigo-900 tracking-tight">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3 sm:gap-4">
+                          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-indigo-900 tracking-tight">
                             {startup.name}
                           </h2>
                           <Badge className="px-4 py-1.5 text-sm font-bold bg-amber-100 text-amber-700 border-amber-200 shadow-sm uppercase tracking-wider rounded-full self-start sm:self-auto">

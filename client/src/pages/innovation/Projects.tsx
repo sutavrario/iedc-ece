@@ -351,7 +351,7 @@ export default function InnovationProjects() {
       {/* ========================================================================= */}
       {/* 1. CINEMATIC HERO SECTION */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-slate-950 via-[#070d1e] to-slate-900 text-white">
+      <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-slate-950 via-[#070d1e] to-slate-900 text-white">
         {/* Glow Spheres */}
         <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[160px] pointer-events-none" />
@@ -375,7 +375,7 @@ export default function InnovationProjects() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
               Engineering in Motion:{" "}
               <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
                 Project Videos & Prototypes
@@ -465,10 +465,10 @@ export default function InnovationProjects() {
         <div className="rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-2xl overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
             {/* Left 7 Columns: The 16:9 Cinema Player Screen */}
-            <div className="lg:col-span-7 bg-black relative flex items-center justify-center aspect-video lg:aspect-auto min-h-[320px] sm:min-h-[420px]">
+            <div className="lg:col-span-7 bg-black relative flex items-center justify-center aspect-video w-full lg:aspect-auto lg:min-h-[480px]">
               <iframe
                 key={activeVideo.youtubeId}
-                className="w-full h-full min-h-[320px] sm:min-h-[420px] lg:min-h-[480px]"
+                className="w-full h-full lg:min-h-[480px]"
                 src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?rel=0`}
                 title={activeVideo.title}
                 frameBorder="0"
@@ -575,6 +575,7 @@ export default function InnovationProjects() {
                   variant="outline"
                   size="icon"
                   title="Copy Video Link"
+                  aria-label="Copy Video Link"
                   className="h-8 w-8 rounded-lg shrink-0 border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"
                 >
                   {copiedId === activeVideo.id ? (
@@ -629,7 +630,7 @@ export default function InnovationProjects() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
             {filteredVideos.map((video) => {
               const domainMeta = getDomainColor(video.domain);
               const DomainIcon = domainMeta.icon;
@@ -726,6 +727,7 @@ export default function InnovationProjects() {
                         variant="outline"
                         size="icon"
                         title="Open Lightbox"
+                        aria-label={`Open ${video.title} in lightbox`}
                         className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
                       >
                         <Maximize2 className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
@@ -786,7 +788,7 @@ export default function InnovationProjects() {
 
                 {/* Key Specs */}
                 <div className="mb-4 space-y-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
                     Bench Specifications
                   </div>
                   {proto.specifications.slice(0, 3).map((spec, i) => (
@@ -837,7 +839,7 @@ export default function InnovationProjects() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 title: "Embedded IoT & Firmware Bench",

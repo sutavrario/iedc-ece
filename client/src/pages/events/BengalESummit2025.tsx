@@ -63,10 +63,10 @@ export default function BengalESummit2025() {
           <Badge className="mb-6 bg-white text-blue-600 px-6 py-2 text-lg">
             Flagship Event 2025
           </Badge>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6">
             Bengal E-Summit 2025
           </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
             West Bengal's Premier Entrepreneurship and Innovation Summit
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-lg">

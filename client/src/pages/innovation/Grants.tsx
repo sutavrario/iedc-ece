@@ -669,7 +669,7 @@ export default function InnovationGrants() {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH LUXURIOUS GRADIENTS & MATRIX OVERLAY */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 bg-gradient-to-b from-slate-950 via-[#0a1128] to-slate-900 text-white">
+      <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-slate-950 via-[#0a1128] to-slate-900 text-white">
         {/* Ambient Glow Orbs */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
@@ -694,7 +694,7 @@ export default function InnovationGrants() {
             </div>
 
             {/* Hero Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
               Sponsored Research &{" "}
               <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
                 Funded Breakthroughs
@@ -741,50 +741,50 @@ export default function InnovationGrants() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-5xl mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16 max-w-5xl mx-auto"
           >
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-blue-500/40 transition-colors">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-blue-500/40 transition-colors">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
                   <TrendingUp className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Total Funding</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Total Funding</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">₹{totalValuation}+ Lakhs</div>
-              <p className="text-xs text-slate-400 mt-1">Cumulated active project grants</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">₹{totalValuation}+ Lakhs</div>
+              <p className="text-xs text-slate-300 mt-1">Cumulated active project grants</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-emerald-500/40 transition-colors">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-emerald-500/40 transition-colors">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
                   <Award className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Projects</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Projects</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">{RESEARCH_PROJECTS.length}+</div>
-              <p className="text-xs text-slate-400 mt-1">Active & sanctioned grants</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{RESEARCH_PROJECTS.length}+</div>
+              <p className="text-xs text-slate-300 mt-1">Active & sanctioned grants</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-purple-500/40 transition-colors">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-purple-500/40 transition-colors">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
                   <Layers className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Core Verticals</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Core Verticals</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">7 Domains</div>
-              <p className="text-xs text-slate-400 mt-1">Interdisciplinary lab verticals</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">7 Domains</div>
+              <p className="text-xs text-slate-300 mt-1">Interdisciplinary lab verticals</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-amber-500/40 transition-colors">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl hover:border-amber-500/40 transition-colors">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Sponsors</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Sponsors</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">3 Ecosystems</div>
-              <p className="text-xs text-slate-400 mt-1">Govt WBDST, MoUs & IEM R&D</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">3 Ecosystems</div>
+              <p className="text-xs text-slate-300 mt-1">Govt WBDST, MoUs & IEM R&D</p>
             </div>
           </motion.div>
         </div>
@@ -810,7 +810,7 @@ export default function InnovationGrants() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {flagshipProjects.map((project, idx) => {
               const domainMeta = getDomainStyle(project.domain);
               const DomainIcon = domainMeta.icon;
@@ -852,9 +852,9 @@ export default function InnovationGrants() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
                       <span className="truncate max-w-[130px] font-medium">{project.supportingAgency.split("(")[0]}</span>
-                      <span className="text-slate-400">{project.duration}</span>
+                      <span className="text-slate-600 dark:text-slate-400">{project.duration}</span>
                     </div>
 
                     <Button
@@ -889,7 +889,7 @@ export default function InnovationGrants() {
         </div>
 
         {/* Filter & Search Bar Container */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-5">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-5">
           {/* Search + Agency Type + View Toggle */}
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Search Input */}
@@ -943,10 +943,11 @@ export default function InnovationGrants() {
                 <button
                   onClick={() => setViewMode("grid")}
                   title="Grid View"
+                  aria-label="Grid View"
                   className={`p-1.5 rounded-md text-xs font-medium transition-colors ${
                     viewMode === "grid"
                       ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                      : "text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -954,10 +955,11 @@ export default function InnovationGrants() {
                 <button
                   onClick={() => setViewMode("table")}
                   title="Audited Table View"
+                  aria-label="Audited Table View"
                   className={`p-1.5 rounded-md text-xs font-medium transition-colors ${
                     viewMode === "table"
                       ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                      : "text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                   }`}
                 >
                   <TableIcon className="w-4 h-4" />
@@ -1083,12 +1085,12 @@ export default function InnovationGrants() {
                               ₹
                             </div>
                             <div>
-                              <div className="text-[10px] uppercase font-semibold text-slate-400">Grant Valuation</div>
+                              <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Grant Valuation</div>
                               <div className="text-sm font-bold text-slate-900 dark:text-white">{project.amount}</div>
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-[10px] uppercase font-semibold text-slate-400">Tenure</div>
+                            <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Tenure</div>
                             <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">{project.duration}</div>
                           </div>
                         </div>
@@ -1129,6 +1131,7 @@ export default function InnovationGrants() {
                           variant="outline"
                           size="icon"
                           title="Copy Academic Citation"
+                          aria-label="Copy Academic Citation"
                           className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
                         >
                           {copiedId === project.id ? (
@@ -1288,7 +1291,7 @@ export default function InnovationGrants() {
                   className="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-3xl font-black text-slate-200 dark:text-slate-800">{item.step}</span>
+                    <span className="text-3xl font-black text-slate-500 dark:text-slate-400">{item.step}</span>
                     <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                       <StepIcon className="w-5 h-5" />
                     </div>
@@ -1361,20 +1364,20 @@ export default function InnovationGrants() {
               </DialogHeader>
 
               {/* Funding & Agency Quick Banner */}
-              <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 mb-6 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 mb-6 text-xs">
                 <div>
-                  <span className="text-slate-400 font-medium uppercase text-[10px] block">Grant Valuation</span>
-                  <span className="text-base font-bold text-slate-900 dark:text-white text-emerald-600 dark:text-emerald-400">
+                  <span className="text-slate-600 dark:text-slate-400 font-medium uppercase text-[10px] block">Grant Valuation</span>
+                  <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
                     {selectedProject.amount}
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-medium uppercase text-[10px] block">Supporting Agency</span>
+                  <span className="text-slate-600 dark:text-slate-400 font-medium uppercase text-[10px] block">Supporting Agency</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedProject.supportingAgency}</span>
                 </div>
                 {selectedProject.sanctionRef && (
-                  <div className="col-span-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px]">
-                    <span className="text-slate-400 font-semibold">Sanction Order Reference: </span>
+                  <div className="col-span-1 sm:col-span-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px]">
+                    <span className="text-slate-600 dark:text-slate-400 font-semibold">Sanction Order Reference: </span>
                     <span className="font-mono text-slate-700 dark:text-slate-300">{selectedProject.sanctionRef}</span>
                   </div>
                 )}
@@ -1382,7 +1385,7 @@ export default function InnovationGrants() {
 
               {/* Investigators Section */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-blue-500" />
                   Investigators & Faculty Leadership
                 </h4>
@@ -1393,7 +1396,7 @@ export default function InnovationGrants() {
 
               {/* Research Abstract */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Info className="w-3.5 h-3.5 text-indigo-500" />
                   Technical Abstract & Scientific Objectives
                 </h4>
@@ -1404,7 +1407,7 @@ export default function InnovationGrants() {
 
               {/* Target Impact */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                   Anticipated Impact & Real-World Translation
                 </h4>

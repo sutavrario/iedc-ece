@@ -498,7 +498,7 @@ export default function InnovationPatents() {
       {/* ========================================================================= */}
       {/* 1. PRESTIGIOUS HERO SECTION (IPR DIRECTORATE) */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-slate-950 via-[#0a1128] to-slate-900 text-white">
+      <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-slate-950 via-[#0a1128] to-slate-900 text-white">
         {/* Ambient Glows */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
@@ -520,7 +520,7 @@ export default function InnovationPatents() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
               Intellectual Property &{" "}
               <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-300 bg-clip-text text-transparent">
                 Protected Inventions
@@ -565,50 +565,50 @@ export default function InnovationPatents() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-5xl mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16 max-w-5xl mx-auto"
           >
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400">
                   <Award className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Total Disclosures</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Total Disclosures</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">{PATENTS_DATA.length}+</div>
-              <p className="text-xs text-slate-400 mt-1">International & National patents</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{PATENTS_DATA.length}+</div>
+              <p className="text-xs text-slate-300 mt-1">International & National patents</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Granted</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Granted</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-emerald-400">{grantedCount} Patents</div>
-              <p className="text-xs text-slate-400 mt-1">UK Design & Indian IPO Granted</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-emerald-400">{grantedCount} Patents</div>
+              <p className="text-xs text-slate-300 mt-1">UK Design & Indian IPO Granted</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
                   <Globe className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Jurisdictions</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Jurisdictions</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">UK & India</div>
-              <p className="text-xs text-slate-400 mt-1">UKIPO & Patent Office India</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">UK & India</div>
+              <p className="text-xs text-slate-300 mt-1">UKIPO & Patent Office India</p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
                   <Layers className="w-5 h-5" />
                 </div>
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Disciplines</span>
+                <span className="text-xs uppercase tracking-wider text-slate-300 font-medium">Disciplines</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-white">5 Domains</div>
-              <p className="text-xs text-slate-400 mt-1">Wearables, RF, IoT & VLSI</p>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white">5 Domains</div>
+              <p className="text-xs text-slate-300 mt-1">Wearables, RF, IoT & VLSI</p>
             </div>
           </motion.div>
         </div>
@@ -621,7 +621,7 @@ export default function InnovationPatents() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-2">
                 <Sparkles className="w-4 h-4" />
                 Crown Jewels of IEDC IPR
               </div>
@@ -634,7 +634,7 @@ export default function InnovationPatents() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {flagshipPatents.map((patent, idx) => {
               const domainMeta = getDomainStyle(patent.domain);
               const DomainIcon = domainMeta.icon;
@@ -676,7 +676,7 @@ export default function InnovationPatents() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
                       <span>{patent.jurisdiction.split(" ")[0]}</span>
                       {patent.grantDate && <span>Granted: {patent.grantDate}</span>}
                     </div>
@@ -712,7 +712,7 @@ export default function InnovationPatents() {
         </div>
 
         {/* Filter Control Center */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-5">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-5">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full md:max-w-md">
@@ -765,10 +765,11 @@ export default function InnovationPatents() {
                 <button
                   onClick={() => setViewMode("grid")}
                   title="Grid View"
+                  aria-label="Grid View"
                   className={`p-1.5 rounded-md text-xs font-medium transition-colors ${
                     viewMode === "grid"
-                      ? "bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                      ? "bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-sm"
+                      : "text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -776,10 +777,11 @@ export default function InnovationPatents() {
                 <button
                   onClick={() => setViewMode("table")}
                   title="Audited Table View"
+                  aria-label="Audited Table View"
                   className={`p-1.5 rounded-md text-xs font-medium transition-colors ${
                     viewMode === "table"
-                      ? "bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                      ? "bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-sm"
+                      : "text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                   }`}
                 >
                   <TableIcon className="w-4 h-4" />
@@ -851,7 +853,7 @@ export default function InnovationPatents() {
                   setSelectedStatus("all");
                   setSelectedJurisdiction("all");
                 }}
-                className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 hover:underline font-medium"
+                className="inline-flex items-center gap-1 text-amber-800 dark:text-amber-400 hover:underline font-medium"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Filters
@@ -902,13 +904,13 @@ export default function InnovationPatents() {
                         {/* Registration Number Strip */}
                         <div className="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
                           <div>
-                            <div className="text-[10px] uppercase font-semibold text-slate-400">Registration / App No.</div>
-                            <div className="font-mono text-xs font-bold text-slate-900 dark:text-white truncate max-w-[180px]">
+                            <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Registration / App No.</div>
+                            <div className="font-mono text-xs font-bold text-slate-900 dark:text-white truncate max-w-[160px] sm:max-w-[180px]">
                               {patent.patentNumber || patent.applicationNumber || "Filed in IPO"}
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-[10px] uppercase font-semibold text-slate-400">Jurisdiction</div>
+                            <div className="text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-400">Jurisdiction</div>
                             <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                               {patent.jurisdiction.includes("UK") ? "UK IPO (Intl)" : "Indian IPO"}
                             </div>
@@ -943,6 +945,7 @@ export default function InnovationPatents() {
                           variant="outline"
                           size="icon"
                           title="Copy Citation"
+                          aria-label="Copy Citation"
                           className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
                         >
                           {copiedId === patent.id ? (
@@ -1057,7 +1060,7 @@ export default function InnovationPatents() {
       <section className="py-16 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-2">
               <ShieldCheck className="w-4 h-4" />
               Institutional Patent Support
             </div>
@@ -1103,7 +1106,7 @@ export default function InnovationPatents() {
                   className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-3xl font-black text-slate-200 dark:text-slate-800">{item.step}</span>
+                    <span className="text-3xl font-black text-slate-500 dark:text-slate-400">{item.step}</span>
                     <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                       <StepIcon className="w-5 h-5" />
                     </div>
@@ -1176,28 +1179,28 @@ export default function InnovationPatents() {
               </DialogHeader>
 
               {/* Legal Number & Status Strip */}
-              <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 mb-6 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 mb-6 text-xs">
                 <div>
-                  <span className="text-slate-400 font-medium uppercase text-[10px] block">Patent / Application No.</span>
+                  <span className="text-slate-600 dark:text-slate-400 font-medium uppercase text-[10px] block">Patent / Application No.</span>
                   <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
                     {selectedPatent.patentNumber || selectedPatent.applicationNumber || "Filed in Patent Office"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-medium uppercase text-[10px] block">Legal Status</span>
+                  <span className="text-slate-600 dark:text-slate-400 font-medium uppercase text-[10px] block">Legal Status</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedPatent.status}</span>
                 </div>
                 {selectedPatent.grantDate && (
-                  <div className="col-span-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] flex justify-between">
-                    <span className="text-slate-500 font-semibold">Official Grant Date: </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{selectedPatent.grantDate}</span>
+                  <div className="col-span-1 sm:col-span-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] flex justify-between">
+                    <span className="text-slate-600 dark:text-slate-400 font-semibold">Official Grant Date: </span>
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400">{selectedPatent.grantDate}</span>
                   </div>
                 )}
               </div>
 
               {/* Inventors Section */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-blue-500" />
                   Inventor(s) & Faculty Leadership
                 </h4>
@@ -1208,7 +1211,7 @@ export default function InnovationPatents() {
 
               {/* Abstract */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Info className="w-3.5 h-3.5 text-amber-500" />
                   Invention Abstract & Novelty
                 </h4>
@@ -1219,7 +1222,7 @@ export default function InnovationPatents() {
 
               {/* Claims & Commercial Impact */}
               <div className="mb-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-purple-500" />
                   Key Technological Claims & Commercial Impact
                 </h4>

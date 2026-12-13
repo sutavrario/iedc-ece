@@ -44,10 +44,10 @@ export default function NationalScienceDay2024() {
                     <Badge className="mb-6 bg-cyan-400 text-blue-900 px-6 py-2 text-lg font-bold">
                         🔬 Celebrating Science
                     </Badge>
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6">
                         National Science Day<br />Celebration
                     </h1>
-                    <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                    <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
                         Commemorating the Discovery of the Raman Effect by Sir C.V. Raman
                     </p>
                     <div className="flex flex-wrap justify-center gap-6 text-lg">

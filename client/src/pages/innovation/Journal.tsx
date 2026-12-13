@@ -433,10 +433,10 @@ export default function InnovationJournal() {
             <div className="inline-flex items-center justify-center p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-white/20">
               <BookOpen className="w-8 h-8 text-blue-300" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
               Journal Publications
             </h1>
-            <p className="text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed">
               Research published in high-impact peer-reviewed academic journals.
             </p>
           </motion.div>
@@ -469,7 +469,7 @@ export default function InnovationJournal() {
                       {/* Top Accent Line */}
                       <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 to-indigo-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
                       
-                      <div className="p-8 flex flex-col h-full z-10">
+                      <div className="p-5 sm:p-8 flex flex-col h-full z-10">
                         <div className="flex flex-wrap gap-2 mb-4">
                           <Badge className="bg-blue-100 hover:bg-blue-200 text-blue-800 shadow-sm border-blue-200 transition-colors">
                             <FileText className="w-3 h-3 mr-1" />

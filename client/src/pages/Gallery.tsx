@@ -71,14 +71,14 @@ export default function Gallery() {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Section */}
-      <section className="pt-24 pb-12 bg-white relative overflow-hidden">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 bg-white relative overflow-hidden">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-pulse"></div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.h1 
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 100 }}
-            className="text-5xl md:text-7xl font-extrabold mb-6 text-slate-900 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 text-slate-900 tracking-tight"
           >
             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-blue-600">Gallery</span>
           </motion.h1>
@@ -86,7 +86,7 @@ export default function Gallery() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1, type: "spring", stiffness: 100 }}
-            className="text-xl md:text-2xl text-slate-600 font-medium max-w-3xl mx-auto mb-8 leading-relaxed"
+            className="text-lg sm:text-xl md:text-2xl text-slate-600 font-medium max-w-3xl mx-auto mb-8 leading-relaxed"
           >
             Showcasing our recent activities, events, and achievements
           </motion.p>
@@ -109,17 +109,17 @@ export default function Gallery() {
             transition={{ duration: 0.6 }}
             className="mb-20"
           >
-            <div className="relative group rounded-[2rem] overflow-hidden shadow-[0_10px_40px_rgba(30,58,138,0.1)] hover:shadow-[0_20px_60px_rgba(30,58,138,0.2)] transition-shadow duration-500 bg-gray-100 p-2">
+            <div className="relative group rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-[0_10px_40px_rgba(30,58,138,0.1)] hover:shadow-[0_20px_60px_rgba(30,58,138,0.2)] transition-shadow duration-500 bg-gray-100 p-1.5 sm:p-2">
               <img
                 src={img7}
                 alt="Bengal E-Summit 2025 CHATJPG Event"
-                className="w-full h-[500px] object-cover rounded-[1.5rem] group-hover:scale-[1.02] transition-transform duration-700 ease-in-out"
+                className="w-full h-[260px] sm:h-[380px] md:h-[500px] object-cover rounded-[1.2rem] sm:rounded-[1.5rem] group-hover:scale-[1.02] transition-transform duration-700 ease-in-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent rounded-[1.5rem] pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 p-10 z-10">
-                <Badge className="bg-blue-600 text-white mb-4 px-3 py-1 border-none shadow-md">Featured</Badge>
-                <h3 className="text-3xl font-bold text-white mb-2">Bengal E-Summit 2025</h3>
-                <p className="text-blue-100 text-lg font-medium">Moments from our flagship entrepreneurship summit</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent rounded-[1.2rem] sm:rounded-[1.5rem] pointer-events-none"></div>
+              <div className="absolute bottom-0 left-0 p-5 sm:p-8 md:p-10 z-10">
+                <Badge className="bg-blue-600 text-white mb-2 sm:mb-4 px-3 py-1 border-none shadow-md">Featured</Badge>
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-1 sm:mb-2">Bengal E-Summit 2025</h3>
+                <p className="text-blue-100 text-sm sm:text-lg font-medium">Moments from our flagship entrepreneurship summit</p>
               </div>
             </div>
           </motion.div>
@@ -161,7 +161,7 @@ export default function Gallery() {
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2rem] blur-xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
             <Card className="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white max-w-3xl mx-auto rounded-[2rem] border-0 shadow-2xl relative z-10 overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
-              <CardContent className="p-12 relative z-10">
+              <CardContent className="p-6 sm:p-10 md:p-12 relative z-10">
                 <h3 className="text-3xl font-extrabold mb-4">Join Our Innovation Journey</h3>
                 <p className="text-lg md:text-xl text-blue-100 mb-8 font-medium leading-relaxed max-w-2xl mx-auto">
                   Be part of the next generation of innovators and entrepreneurs. Experience cutting-edge technology and build solutions for tomorrow.

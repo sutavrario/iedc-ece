@@ -19,7 +19,7 @@ export default function SplashScreen() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className="fixed inset-0 z-[100] flex pointer-events-none overflow-hidden bg-transparent">
+        <div aria-hidden="true" className="fixed inset-0 z-[100] flex pointer-events-none overflow-hidden bg-transparent">
           
           {/* Left Panel (IEM) */}
           <motion.div
@@ -42,7 +42,7 @@ export default function SplashScreen() {
               <img
                 src={iemLogo}
                 alt="IEM Logo"
-                className="w-32 md:w-56 h-auto object-contain drop-shadow-xl"
+                className="w-24 sm:w-36 md:w-56 h-auto object-contain drop-shadow-xl"
               />
             </motion.div>
           </motion.div>
@@ -68,7 +68,7 @@ export default function SplashScreen() {
               <img
                 src={uemLogo}
                 alt="UEM Logo"
-                className="w-32 md:w-56 h-auto object-contain drop-shadow-xl"
+                className="w-24 sm:w-36 md:w-56 h-auto object-contain drop-shadow-xl"
               />
             </motion.div>
           </motion.div>
@@ -78,7 +78,7 @@ export default function SplashScreen() {
             initial={{ scale: 1, opacity: 1 }}
             animate={{ scale: 15, opacity: 0 }}
             transition={{ delay: 2.0, duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-            className="absolute inset-0 flex flex-col items-center justify-center z-10"
+            className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4"
           >
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}
@@ -89,9 +89,9 @@ export default function SplashScreen() {
               <img
                 src={iedcLogo}
                 alt="IEDC Logo"
-                className="w-48 md:w-72 h-auto object-contain mb-4"
+                className="w-36 sm:w-48 md:w-72 h-auto object-contain mb-4"
               />
-              <h2 className="text-3xl md:text-5xl font-bold iedc-gray tracking-wide text-center">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold iedc-gray tracking-wide text-center">
                 Welcome to IEDC-ECE
               </h2>
             </motion.div>

@@ -800,10 +800,10 @@ export default function InnovationConference() {
             <div className="inline-flex items-center justify-center p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-white/20">
               <Users className="w-8 h-8 text-teal-300" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-teal-200">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-teal-200">
               Conference Publications
             </h1>
-            <p className="text-xl md:text-2xl text-teal-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-teal-100/80 max-w-3xl mx-auto font-light leading-relaxed">
               Papers presented at leading national and international conferences.
             </p>
           </motion.div>
@@ -836,7 +836,7 @@ export default function InnovationConference() {
                       {/* Top Accent Line */}
                       <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-400 to-emerald-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
                       
-                      <div className="p-8 flex flex-col h-full z-10">
+                      <div className="p-5 sm:p-8 flex flex-col h-full z-10">
                         <div className="flex flex-wrap gap-2 mb-4">
                           <Badge className="bg-teal-100 hover:bg-teal-200 text-teal-800 shadow-sm border-teal-200 transition-colors">
                             <BookOpen className="w-3 h-3 mr-1" />

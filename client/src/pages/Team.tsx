@@ -90,7 +90,7 @@ interface StudentCommittee {
 const studentCommittees: StudentCommittee[] = [
   {
     name: "Operation",
-    bgColor: "bg-red-600",
+    bgColor: "bg-red-700",
     members: [
       {
         name: "Sagnik Chakraborty",
@@ -101,7 +101,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Software",
-    bgColor: "bg-green-600",
+    bgColor: "bg-green-700",
     members: [
       {
         name: "Sutavra Mitra",
@@ -121,7 +121,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Hardware",
-    bgColor: "bg-orange-600",
+    bgColor: "bg-orange-700",
     members: [
       {
         name: "Shrayas Mitra",
@@ -137,7 +137,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Management",
-    bgColor: "bg-blue-600",
+    bgColor: "bg-blue-700",
     members: [
       {
         name: "Aditi Rai",
@@ -158,7 +158,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Inventory & Documentation",
-    bgColor: "bg-yellow-600",
+    bgColor: "bg-amber-700",
     members: [
       {
         name: "Prasunita De",
@@ -174,7 +174,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Social Media / Collaboration",
-    bgColor: "bg-pink-600",
+    bgColor: "bg-pink-700",
     members: [
       {
         name: "Snehangshu De",
@@ -195,7 +195,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Graphics",
-    bgColor: "bg-purple-600",
+    bgColor: "bg-purple-700",
     members: [
       {
         name: "Rupsha Ghosal",
@@ -221,7 +221,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Entrepreneurship",
-    bgColor: "bg-indigo-600",
+    bgColor: "bg-indigo-700",
     members: [
       {
         name: "Swastika Talukdar",
@@ -242,7 +242,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Grant in Aid & Publications",
-    bgColor: "bg-teal-600",
+    bgColor: "bg-teal-700",
     members: [
       {
         name: "Sanga Bhattacharya",
@@ -268,7 +268,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Events",
-    bgColor: "bg-cyan-600",
+    bgColor: "bg-cyan-700",
     members: [
       {
         name: "Pratyush Kumar Dey",
@@ -289,7 +289,7 @@ const studentCommittees: StudentCommittee[] = [
   },
   {
     name: "Events Reports",
-    bgColor: "bg-slate-600",
+    bgColor: "bg-slate-700",
     members: [
       {
         name: "Swastika Talukdar",
@@ -364,21 +364,21 @@ const studentVariants = {
 export default function People() {
   return (
     <div>
-      <section className="pt-20 pb-6 bg-white relative">
+      <section className="pt-10 pb-6 bg-white relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 tracking-tight">Our People</h1>
-          <p className="text-lg md:text-xl text-slate-600 font-medium">Meet the faculty and student contributors driving innovation and excellence at IEDC</p>
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 font-medium">Meet the faculty and student contributors driving innovation and excellence at IEDC</p>
           <div className="w-24 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
         </div>
       </section>
 
-      <section className="pt-10 pb-16 bg-white relative">
+      <section className="pt-8 pb-16 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <h2 className="text-4xl font-extrabold text-center mb-12 text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-10 sm:mb-12 text-slate-900 tracking-tight">
             Faculty Members
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
             {facultyMembers.map((member, index) => (
               <motion.div
                 key={index}
@@ -436,21 +436,21 @@ export default function People() {
                   </Badge>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-6">
+                <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
                   {committee.members.map((member, memberIndex) => {
                     // Define border color based on committee background color
                     let borderColor = 'border-gray-600';
-                    if (committee.bgColor === 'bg-red-600') borderColor = 'border-red-600';
-                    else if (committee.bgColor === 'bg-orange-600') borderColor = 'border-orange-600';
-                    else if (committee.bgColor === 'bg-blue-600') borderColor = 'border-blue-600';
-                    else if (committee.bgColor === 'bg-green-600') borderColor = 'border-green-600';
-                    else if (committee.bgColor === 'bg-yellow-600') borderColor = 'border-yellow-600';
-                    else if (committee.bgColor === 'bg-pink-600') borderColor = 'border-pink-600';
-                    else if (committee.bgColor === 'bg-purple-600') borderColor = 'border-purple-600';
-                    else if (committee.bgColor === 'bg-indigo-600') borderColor = 'border-indigo-600';
-                    else if (committee.bgColor === 'bg-teal-600') borderColor = 'border-teal-600';
-                    else if (committee.bgColor === 'bg-cyan-600') borderColor = 'border-cyan-600';
-                    else if (committee.bgColor === 'bg-slate-600') borderColor = 'border-slate-600';
+                    if (committee.bgColor === 'bg-red-700') borderColor = 'border-red-700';
+                    else if (committee.bgColor === 'bg-orange-700') borderColor = 'border-orange-700';
+                    else if (committee.bgColor === 'bg-blue-700') borderColor = 'border-blue-700';
+                    else if (committee.bgColor === 'bg-green-700') borderColor = 'border-green-700';
+                    else if (committee.bgColor === 'bg-amber-700') borderColor = 'border-amber-700';
+                    else if (committee.bgColor === 'bg-pink-700') borderColor = 'border-pink-700';
+                    else if (committee.bgColor === 'bg-purple-700') borderColor = 'border-purple-700';
+                    else if (committee.bgColor === 'bg-indigo-700') borderColor = 'border-indigo-700';
+                    else if (committee.bgColor === 'bg-teal-700') borderColor = 'border-teal-700';
+                    else if (committee.bgColor === 'bg-cyan-700') borderColor = 'border-cyan-700';
+                    else if (committee.bgColor === 'bg-slate-700') borderColor = 'border-slate-700';
 
                     return (
                       <motion.div 
@@ -460,10 +460,10 @@ export default function People() {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, margin: "-50px" }}
-                        className="flex flex-col items-center w-52 md:w-56 flex-shrink-0 group cursor-pointer"
+                        className="flex flex-col items-center w-36 sm:w-44 md:w-52 flex-shrink-0 group cursor-pointer"
                       >
                         {/* Full Circle Student Photo */}
-                        <div className={`w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-300 border-4 ${borderColor} bg-gray-100 relative group-hover:-translate-y-2`}>
+                        <div className={`w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden mb-3 sm:mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-300 border-4 ${borderColor} bg-gray-100 relative group-hover:-translate-y-2`}>
                           <img
                             src={member.image}
                             alt={member.name}
@@ -483,6 +483,7 @@ export default function People() {
                                 href={member.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label={`${member.name}'s LinkedIn Profile`}
                                 className="text-[#0a66c2] hover:text-blue-700 transition-transform hover:scale-110 p-0.5 inline-flex items-center justify-center"
                                 title={`${member.name}'s LinkedIn Profile`}
                                 onClick={(e) => e.stopPropagation()}

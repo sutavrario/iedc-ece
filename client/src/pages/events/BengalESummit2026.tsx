@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
   Calendar,
   MapPin,
@@ -208,8 +208,8 @@ export default function BengalESummit2026() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Top Back Navigation Bar */}
-      <section className="bg-white border-b border-slate-200/80 sticky top-16 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      <section className="bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2">
           <Link href="/events">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors cursor-pointer group">
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -228,7 +228,7 @@ export default function BengalESummit2026() {
       </section>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white py-14 sm:py-20 lg:py-28">
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -239,12 +239,12 @@ export default function BengalESummit2026() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-sm font-semibold mb-6 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
               <Flame className="w-4 h-4 text-amber-400" />
               Flagship Entrepreneurship Fest 2026
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight mb-6">
               Bengal E-Summit{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-sky-300">
                 2026
@@ -345,36 +345,36 @@ export default function BengalESummit2026() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="lg:col-span-6 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4">
               <Card className="bg-gradient-to-br from-blue-50 to-indigo-50/50 border-blue-100/80 shadow-sm">
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl font-black text-blue-900 mb-1">500+</div>
+                <CardContent className="p-4 sm:p-6 text-center">
+                  <div className="text-3xl sm:text-4xl font-black text-blue-900 mb-1">500+</div>
                   <div className="text-sm font-bold text-blue-700 mb-1">Attendees & Founders</div>
-                  <p className="text-xs text-slate-500">Students, founders, researchers, and ecosystem partners</p>
+                  <p className="text-xs text-slate-600">Students, founders, researchers, and ecosystem partners</p>
                 </CardContent>
               </Card>
 
               <Card className="bg-gradient-to-br from-indigo-50 to-purple-50/50 border-indigo-100/80 shadow-sm">
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl font-black text-indigo-900 mb-1">8</div>
+                <CardContent className="p-4 sm:p-6 text-center">
+                  <div className="text-3xl sm:text-4xl font-black text-indigo-900 mb-1">8</div>
                   <div className="text-sm font-bold text-indigo-700 mb-1">Competitions</div>
-                  <p className="text-xs text-slate-500">Covering pitch decks, AI prompts, business & quizzes</p>
+                  <p className="text-xs text-slate-600">Covering pitch decks, AI prompts, business & quizzes</p>
                 </CardContent>
               </Card>
 
               <Card className="bg-gradient-to-br from-purple-50 to-pink-50/50 border-purple-100/80 shadow-sm">
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl font-black text-purple-900 mb-1">5+</div>
+                <CardContent className="p-4 sm:p-6 text-center">
+                  <div className="text-3xl sm:text-4xl font-black text-purple-900 mb-1">5+</div>
                   <div className="text-sm font-bold text-purple-700 mb-1">Investor Partners</div>
-                  <p className="text-xs text-slate-500">Evaluating pitches with active seed & angel mentorship</p>
+                  <p className="text-xs text-slate-600">Evaluating pitches with active seed & angel mentorship</p>
                 </CardContent>
               </Card>
 
               <Card className="bg-gradient-to-br from-emerald-50 to-teal-50/50 border-emerald-100/80 shadow-sm">
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl font-black text-emerald-900 mb-1">48h</div>
+                <CardContent className="p-4 sm:p-6 text-center">
+                  <div className="text-3xl sm:text-4xl font-black text-emerald-900 mb-1">48h</div>
                   <div className="text-sm font-bold text-emerald-700 mb-1">Pre-Summit Sprint</div>
-                  <p className="text-xs text-slate-500">High-intensity hackathon sprint on August 22–23, 2026</p>
+                  <p className="text-xs text-slate-600">High-intensity hackathon sprint on August 22–23, 2026</p>
                 </CardContent>
               </Card>
             </div>
@@ -410,7 +410,7 @@ export default function BengalESummit2026() {
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-1">{guest.name}</h3>
                   <div className="text-sm font-semibold text-blue-700 mb-1">{guest.role}</div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">
+                  <div className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-4">
                     {guest.organization}
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed mt-auto pt-4 border-t border-slate-100">
@@ -479,7 +479,7 @@ export default function BengalESummit2026() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {competitions.map((event) => {
               const IconComp = event.icon;
               return (
@@ -563,6 +563,7 @@ export default function BengalESummit2026() {
       {/* Image Lightbox Modal */}
       <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
         <DialogContent className="max-w-4xl p-2 bg-black/90 border-slate-800 text-white overflow-hidden">
+          <DialogTitle className="sr-only">Enlarged Summit Photo</DialogTitle>
           {selectedImage && (
             <div className="relative w-full max-h-[80vh] flex items-center justify-center">
               <img src={selectedImage} alt="Enlarged view" className="max-h-[80vh] w-auto object-contain rounded-lg" />

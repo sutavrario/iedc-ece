@@ -128,10 +128,10 @@ export default function InnovationBookChapter() {
             <div className="inline-flex items-center justify-center p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-white/20">
               <FileText className="w-8 h-8 text-fuchsia-300" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-fuchsia-200">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-fuchsia-200">
               Books & Book Chapters
             </h1>
-            <p className="text-xl md:text-2xl text-fuchsia-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-fuchsia-100/80 max-w-3xl mx-auto font-light leading-relaxed">
               Published academic books and contributions to edited volumes.
             </p>
           </motion.div>
@@ -164,7 +164,7 @@ export default function InnovationBookChapter() {
                       {/* Top Accent Line */}
                       <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-400 to-fuchsia-600 opacity-80 group-hover:opacity-100 transition-opacity"></div>
                       
-                      <div className="p-8 flex flex-col h-full z-10">
+                      <div className="p-5 sm:p-8 flex flex-col h-full z-10">
                         <div className="flex flex-wrap gap-2 mb-4">
                           <Badge className={`shadow-sm transition-colors ${
                             pub.isbn ? "bg-purple-100 hover:bg-purple-200 text-purple-800 border-purple-200" : "bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-800 border-fuchsia-200"

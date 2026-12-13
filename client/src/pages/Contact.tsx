@@ -246,7 +246,7 @@ export default function Contact() {
       </div>
 
       {/* Hero Header Section */}
-      <section className="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center relative z-10">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -266,7 +266,7 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6"
+          className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6"
         >
           Let's Build The{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500">
@@ -314,7 +314,7 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="bg-white/80 backdrop-blur-xl border border-blue-100/80 p-2 sm:p-2.5 rounded-2xl shadow-sm"
         >
-          <div className="text-xs uppercase tracking-wider font-semibold text-slate-400 px-3 pt-1 pb-2">
+          <div className="text-xs uppercase tracking-wider font-semibold text-slate-600 px-3 pt-1 pb-2">
             Select Your Inquiry Topic:
           </div>
           <div className="flex flex-wrap gap-2">
@@ -426,8 +426,8 @@ export default function Contact() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="font-bold text-slate-900 text-sm mb-1">Direct Telephones</h4>
-                      <div className="space-y-1">
-                        <div className="flex items-center justify-between text-sm">
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                           <a
                             href="tel:+919433569949"
                             className="font-mono text-slate-700 hover:text-blue-600 transition-colors font-medium"
@@ -436,12 +436,13 @@ export default function Contact() {
                           </a>
                           <button
                             onClick={() => copyToClipboard("+919433569949", "phone1")}
-                            className="text-xs text-slate-400 hover:text-slate-700 px-2 py-0.5"
+                            aria-label="Copy primary phone number"
+                            className="text-xs text-slate-600 hover:text-slate-900 px-2 py-1 rounded"
                           >
-                            {copiedField === "phone1" ? <Check className="w-3 h-3 text-emerald-600 inline" /> : <Copy className="w-3 h-3 inline" />}
+                            {copiedField === "phone1" ? <Check className="w-3.5 h-3.5 text-emerald-600 inline" /> : <Copy className="w-3.5 h-3.5 inline" />}
                           </button>
                         </div>
-                        <div className="flex items-center justify-between text-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                           <a
                             href="tel:+919831357968"
                             className="font-mono text-slate-700 hover:text-blue-600 transition-colors font-medium"
@@ -450,9 +451,10 @@ export default function Contact() {
                           </a>
                           <button
                             onClick={() => copyToClipboard("+919831357968", "phone2")}
-                            className="text-xs text-slate-400 hover:text-slate-700 px-2 py-0.5"
+                            aria-label="Copy secondary phone number"
+                            className="text-xs text-slate-600 hover:text-slate-900 px-2 py-1 rounded"
                           >
-                            {copiedField === "phone2" ? <Check className="w-3 h-3 text-emerald-600 inline" /> : <Copy className="w-3 h-3 inline" />}
+                            {copiedField === "phone2" ? <Check className="w-3.5 h-3.5 text-emerald-600 inline" /> : <Copy className="w-3.5 h-3.5 inline" />}
                           </button>
                         </div>
                       </div>
@@ -468,7 +470,7 @@ export default function Contact() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="font-bold text-slate-900 text-sm mb-1">Official Electronic Mail</h4>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <a
                           href="mailto:iedc.ece@iem.edu.in"
                           className="text-sm font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 break-all"
@@ -477,7 +479,8 @@ export default function Contact() {
                         </a>
                         <button
                           onClick={() => copyToClipboard("iedc.ece@iem.edu.in", "email")}
-                          className="text-xs text-slate-500 hover:text-slate-800 bg-slate-100 px-2 py-1 rounded-md ml-2 shrink-0 flex items-center gap-1"
+                          aria-label="Copy official email address"
+                          className="text-xs text-slate-700 hover:text-slate-900 bg-slate-100 px-2.5 py-1 rounded-md shrink-0 flex items-center gap-1 font-medium"
                         >
                           {copiedField === "email" ? (
                             <Check className="w-3 h-3 text-emerald-600" />
@@ -521,7 +524,7 @@ export default function Contact() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-bold text-slate-900 text-base">Community & Social Ecosystem</h3>
-                    <span className="text-xs text-slate-400 font-medium">@iedc_ece</span>
+                    <span className="text-xs text-slate-600 font-medium">@iedc_ece</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <a
@@ -706,7 +709,7 @@ export default function Contact() {
                             <div className="space-y-2">
                               <Label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                                 <Phone className="w-3.5 h-3.5 text-blue-600" />
-                                Phone Number <span className="text-slate-400 font-normal">(Optional)</span>
+                                Phone Number <span className="text-slate-600 font-normal">(Optional)</span>
                               </Label>
                               <Input
                                 id="phone"
@@ -748,7 +751,7 @@ export default function Contact() {
                                 <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
                                 Your Message <span className="text-rose-500">*</span>
                               </Label>
-                              <span className="text-xs text-slate-400">
+                              <span className="text-xs text-slate-600">
                                 {formData.message.length} chars
                               </span>
                             </div>
