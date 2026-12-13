@@ -163,6 +163,11 @@ export default function Home() {
   };
 
   useEffect(() => {
+    heroImages.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
     const timer = setInterval(() => {
       setCurrentHeroImage((prev) => (prev + 1) % heroImages.length);
     }, 4000);
@@ -177,7 +182,7 @@ export default function Home() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero Section */}
-      <section className="text-white relative overflow-hidden min-h-[85vh] sm:min-h-screen flex items-center pt-28 pb-16 sm:py-20">
+      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white relative overflow-hidden min-h-[85vh] sm:min-h-screen flex items-center pt-28 pb-16 sm:py-20">
         {/* Background Slideshow */}
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <AnimatePresence initial={false}>
@@ -185,6 +190,8 @@ export default function Home() {
               key={currentHeroImage}
               src={heroImages[currentHeroImage]}
               alt=""
+              decoding="async"
+              fetchPriority={currentHeroImage === 0 ? "high" : "auto"}
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -207,6 +214,8 @@ export default function Home() {
               <img
                 src={iedcLogo}
                 alt="IEDC IEM Salt Lake Logo"
+                fetchPriority="high"
+                decoding="async"
                 className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-2xl"
               />
             </motion.div>
