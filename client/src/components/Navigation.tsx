@@ -331,7 +331,7 @@ export default function Navigation() {
       <div className="bg-blue-900 py-1.5 w-full relative z-50">
         <div className="overflow-hidden whitespace-nowrap">
           <div className="animate-marquee text-white text-xs sm:text-sm font-semibold tracking-wider">
-            Welcome to the Innovation and Entrepreneurship Department of ECE, IEM SALTLAKE, KOLKATA.
+            Welcome to the Innovation and Entrepreneurship Development Center, Department of ECE, IEM SALTLAKE, KOLKATA.
           </div>
         </div>
       </div>

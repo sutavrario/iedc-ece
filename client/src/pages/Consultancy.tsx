@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Briefcase,
-  Building2,
   Calendar,
   CheckCircle2,
   DollarSign,
@@ -11,7 +10,6 @@ import {
   Globe,
   IndianRupee,
   Info,
-  Layers,
   UserCheck,
   Users,
 } from "lucide-react";
@@ -28,6 +26,8 @@ const xensaraProject = {
   duration: "20 May 2026 – 20 June 2026",
   amount: "$400 (40 hours × $10/hour)",
   team: [
+    { name: "Prof. Subhabrata Banerjee", role: "Professor & Coordinator IEDC ECE" },
+    { name: "Prof. Indranil Basu", role: "Professor, ECE" },
     { name: "Dr. Tapas Chakravarty", role: "Senior Professor, ECE" },
     { name: "Dr. Arindam Deb", role: "Professor, ECE" },
     { name: "Dr. Soham Ghosh", role: "Associate Professor, ECE" },
@@ -45,9 +45,9 @@ const xensaraProject = {
 const saracaProject = {
   number: "2",
   title: "SARACA Solutions",
+  projectTitle: "Independent Professional Consultancy – Principal Scientific Advisor",
   badge: "Independent Professional Consultancy",
   badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200",
-  organization: "SARACA Solutions, Noida, Uttar Pradesh.",
   consultant: "Dr. Tapas Chakravarty, Senior Professor, Department of ECE, IEM.",
   designation: "Principal Scientific Advisor",
   consultancyType: "Independent professional consultancy",
@@ -66,9 +66,9 @@ const saracaProject = {
 const greenAiProject = {
   number: "3",
   title: "GreenAI Services Private Limited",
+  projectTitle: "Part-Time Technical Consultancy – Technical Consultant",
   badge: "Proposed Engagement",
   badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
-  organization: "GreenAI Services Pvt. Ltd., Kolkata.",
   consultant: "Prof. Samiran Chattopadhyay",
   academicDesignation:
     "Research Professor and Director, Research & Development, University of Engineering and Management.",
@@ -200,36 +200,20 @@ export default function Consultancy() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                    Project Title
+                    Project Name
                   </div>
                   <p className="text-sm sm:text-base font-semibold text-slate-900">
                     {xensaraProject.projectTitle}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-sm">
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      <Building2 className="w-3.5 h-3.5 text-blue-700" />
-                      Organization
-                    </div>
-                    <div className="font-semibold text-slate-800">{xensaraProject.organization}</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      <Layers className="w-3.5 h-3.5 text-blue-700" />
-                      Institution
-                    </div>
-                    <div className="font-semibold text-slate-800">{xensaraProject.institution}</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      <Calendar className="w-3.5 h-3.5 text-blue-700" />
-                      Duration
-                    </div>
-                    <div className="font-semibold text-slate-800">{xensaraProject.duration}</div>
+                <div className="mb-6">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/70 text-sm">
+                    <Calendar className="w-4 h-4 text-blue-700" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Duration:</span>
+                    <span className="font-semibold text-slate-800">{xensaraProject.duration}</span>
                   </div>
                 </div>
 
@@ -305,30 +289,27 @@ export default function Consultancy() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-sm">
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Organization
-                    </div>
-                    <div className="font-semibold text-slate-800">{saracaProject.organization}</div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    Project Name
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Consultant
+                  <p className="text-sm sm:text-base font-semibold text-slate-900">
+                    {saracaProject.projectTitle}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 text-sm">
+                  <div className="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100">
+                    <div className="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+                      Team Member / Consultant
                     </div>
-                    <div className="font-semibold text-slate-800">{saracaProject.consultant}</div>
+                    <div className="font-semibold text-slate-900">{saracaProject.consultant}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                       Designation
                     </div>
                     <div className="font-semibold text-slate-800">{saracaProject.designation}</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Consultancy Type
-                    </div>
-                    <div className="font-semibold text-slate-800">{saracaProject.consultancyType}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -408,18 +389,21 @@ export default function Consultancy() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-sm">
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Organization
-                    </div>
-                    <div className="font-semibold text-slate-800">{greenAiProject.organization}</div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    Project Name
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Consultant
+                  <p className="text-sm sm:text-base font-semibold text-slate-900">
+                    {greenAiProject.projectTitle}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-sm">
+                  <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
+                    <div className="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+                      Team Member / Consultant
                     </div>
-                    <div className="font-semibold text-slate-800">{greenAiProject.consultant}</div>
+                    <div className="font-semibold text-slate-900">{greenAiProject.consultant}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -427,17 +411,17 @@ export default function Consultancy() {
                     </div>
                     <div className="font-semibold text-slate-800">{greenAiProject.proposedDesignation}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2 lg:col-span-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Academic Designation
-                    </div>
-                    <div className="font-semibold text-slate-800">{greenAiProject.academicDesignation}</div>
-                  </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                       Consultancy Type
                     </div>
                     <div className="font-semibold text-slate-800">{greenAiProject.consultancyType}</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2 lg:col-span-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                      Academic Designation
+                    </div>
+                    <div className="font-semibold text-slate-800">{greenAiProject.academicDesignation}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -447,15 +431,11 @@ export default function Consultancy() {
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Duration
+                      Duration &amp; Proposal Date
                     </div>
-                    <div className="font-semibold text-slate-800">{greenAiProject.duration}</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Proposal Letter Date
+                    <div className="font-semibold text-slate-800">
+                      {greenAiProject.duration} • {greenAiProject.proposalLetterDate}
                     </div>
-                    <div className="font-semibold text-slate-800">{greenAiProject.proposalLetterDate}</div>
                   </div>
                 </div>
 
