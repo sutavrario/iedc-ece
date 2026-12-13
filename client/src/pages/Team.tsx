@@ -9,32 +9,30 @@ import drSubhabrataImg from "@assets/faculty_images/subhabrata_banerjee.jpg";
 import drIndranilImg from "@assets/faculty_images/indranil_maity.jpg";
 
 // Student images
-import sagnikChakrabortyImg from "@assets/student_images/sagnik_chakraborty.jpg";
-import sutavraMitraImg from "@assets/student_images/sutavra_mitra.jpg";
+import punarbosuPanjaImg from "@assets/student_images/punarbosu_panja.jpeg";
 import srudyutiDeyImg from "@assets/student_images/srudyuti_dey.jpg";
-import shrayasMitraImg from "@assets/student_images/shrayas_mitra.jpeg";
-import sagnikAdhikaryImg from "@assets/student_images/sagnik_adhikary.jpg";
-import snehangshuDeImg from "@assets/student_images/snehangshu_de.jpg";
-import aditiRaiImg from "@assets/student_images/aditi_rai.jpg";
-import deepBatabyalImg from "@assets/student_images/deep_batabyal.jpeg";
-import sayanChatterjeeImg from "@assets/student_images/sayan_chatterjee.jpg";
-import prasunitaDeImg from "@assets/student_images/prasunita_de.jpg";
-import ritabhasaChowdhuryImg from "@assets/student_images/ritabhasa_chowdhury.jpg";
-import sulagnRoyImg from "@assets/student_images/sulagna_roy.jpg";
-import sreshthaHiraImg from "@assets/student_images/sreshtha_hira.jpeg";
-import rupshaGhosalImg from "@assets/student_images/rupsha_ghosal.jpg";
-import nirmalyaKusumGhoshImg from "@assets/student_images/nirmalya_kusum_ghosh.jpg";
+import sutavraMitraImg from "@assets/student_images/sutavra_mitra.jpg";
+import rishinMukherjeeImg from "@assets/student_images/rishin_mukherjee.jpeg";
+import sarvaniJhantuSahaImg from "@assets/student_images/sarvani_jhantu_saha.jpeg";
+import swarnavoDeImg from "@assets/student_images/swarnavo_de.jpeg";
+import paridhiKhandelwalImg from "@assets/student_images/paridhi_khandelwal.jpeg";
 import imanDasImg from "@assets/student_images/iman_das.jpeg";
-import anweshaGhoshImg from "@assets/student_images/anwesha_ghosh.jpg";
-import swastikaTalukdarImg from "@assets/student_images/swastika_talukdar.jpg";
-import adrikaLahiriImg from "@assets/student_images/adrika_lahiri.jpg";
-import sumedhaGhoshImg from "@assets/student_images/sumedha_ghosh.jpeg";
-import sangaBhattacharyaImg from "@assets/student_images/sanga_bhattacharya.png";
-import rumaniSadhukhanImg from "@assets/student_images/rumani_sadhukhan.png";
-import souptikBiswasImg from "@assets/student_images/souptik_biswas.jpeg";
-import tanishaChakrabartiImg from "@assets/student_images/tanisha_chakrabarti.png";
-import pratyushKumarDeyImg from "@assets/student_images/pratyush_kumar_dey.jpg";
-import prayasRoyImg from "@assets/student_images/prayas_roy.jpeg";
+import arkadeepRoyImg from "@assets/student_images/arkadeep_roy.jpeg";
+import vineetSarkarImg from "@assets/student_images/vineet_sarkar.jpeg";
+import satyamKumarImg from "@assets/student_images/satyam_kumar.jpeg";
+import richiPaulImg from "@assets/student_images/richi_paul.jpeg";
+import archismanNebuImg from "@assets/student_images/archisman_nebu.jpeg";
+import tapasDuttaImg from "@assets/student_images/tapas_dutta.jpeg";
+import krishnaKantImg from "@assets/student_images/krishnakant.jpeg";
+import ahanaHalderImg from "@assets/student_images/ahana_halder.jpeg";
+import shreyasiSamuiImg from "@assets/student_images/shreyasi_samui.jpeg";
+import ashmitBhadraImg from "@assets/student_images/ashmit_bhadra.jpeg";
+import shubhranilGhoshImg from "@assets/student_images/subhranil_ghosh.jpeg";
+import deborpitaDhangImg from "@assets/student_images/deborpita_dhang.jpeg";
+import sangitaKantaImg from "@assets/student_images/sangita_kanta.jpeg";
+import nayonikaSarkarImg from "@assets/student_images/nayonika_sarkar.jpeg";
+import ruparnaDeyImg from "@assets/student_images/ruparna_dey.jpeg";
+import trinayaneeSahaImg from "@assets/student_images/trinayanee_saha.jpeg";
 
 const facultyMembers = [
   {
@@ -78,6 +76,7 @@ interface StudentMember {
   image: string;
   linkedin?: string;
   imagePosition?: string;
+  imageScale?: number;
 }
 
 interface StudentCommittee {
@@ -93,221 +92,239 @@ const studentCommittees: StudentCommittee[] = [
     bgColor: "bg-red-700",
     members: [
       {
-        name: "Sagnik Chakraborty",
+        name: "Punarbosu Panja",
         committees: ["Operation"],
-        image: sagnikChakrabortyImg
-      }
-    ]
+        image: punarbosuPanjaImg,
+        linkedin: "https://www.linkedin.com/in/punarbosu?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+    ],
   },
   {
     name: "Software",
     bgColor: "bg-green-700",
     members: [
       {
-        name: "Sutavra Mitra",
-        committees: ["Software"],
-        image: sutavraMitraImg,
-        linkedin: "https://www.linkedin.com/in/sutavrariomitra6/",
-        imagePosition: "center 35%",
-      },
-      {
         name: "Srudyuti Dey",
         committees: ["Software"],
         image: srudyutiDeyImg,
         linkedin: "https://www.linkedin.com/in/srudyuti-dey-021620322/",
-        imagePosition: "center 48%",
-      }
-    ]
-  },
-  {
-    name: "Hardware",
-    bgColor: "bg-orange-700",
-    members: [
-      {
-        name: "Shrayas Mitra",
-        committees: ["Management", "Hardware"],
-        image: shrayasMitraImg
+        imagePosition: "52% 54%",
+        imageScale: 1.35,
       },
       {
-        name: "Sagnik Adhikary",
-        committees: ["Hardware"],
-        image: sagnikAdhikaryImg
-      }
-    ]
+        name: "Sutavra Mitra",
+        committees: ["Software"],
+        image: sutavraMitraImg,
+        linkedin: "https://www.linkedin.com/in/sutavrariomitra6/",
+        imagePosition: "center 48%",
+      },
+      {
+        name: "Rishin Mukherjee",
+        committees: ["Software"],
+        image: rishinMukherjeeImg,
+        linkedin: "https://www.linkedin.com/in/rishin-mukherjee-641397328/",
+      },
+    ],
   },
   {
     name: "Management",
     bgColor: "bg-blue-700",
     members: [
       {
-        name: "Aditi Rai",
+        name: "Sarvani Jhantu Saha",
+        committees: ["Management", "Graphics"],
+        image: sarvaniJhantuSahaImg,
+        linkedin: "https://www.linkedin.com/in/sarvani-saha-198811318",
+      },
+      {
+        name: "Swarnavo De",
         committees: ["Management"],
-        image: aditiRaiImg
+        image: swarnavoDeImg,
+        linkedin: "https://www.linkedin.com/in/swarnavo-de-b5519a285?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
       {
-        name: "Deep Batabyal",
+        name: "Paridhi Khandelwal",
         committees: ["Management"],
-        image: deepBatabyalImg
+        image: paridhiKhandelwalImg,
+        linkedin: "https://www.linkedin.com/in/paridhi-khandelwal-b8889721a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
-      {
-        name: "Shrayas Mitra",
-        committees: ["Management", "Hardware"],
-        image: shrayasMitraImg
-      }
-    ]
+    ],
   },
   {
-    name: "Inventory & Documentation",
-    bgColor: "bg-amber-700",
+    name: "Hardware",
+    bgColor: "bg-orange-700",
     members: [
-      {
-        name: "Prasunita De",
-        committees: ["Inventory & Documentation"],
-        image: prasunitaDeImg
-      },
-      {
-        name: "Ritabhasa Chowdhury",
-        committees: ["Inventory & Documentation"],
-        image: ritabhasaChowdhuryImg
-      }
-    ]
-  },
-  {
-    name: "Social Media / Collaboration",
-    bgColor: "bg-pink-700",
-    members: [
-      {
-        name: "Snehangshu De",
-        committees: ["Events", "Social Media / Collaboration"],
-        image: snehangshuDeImg
-      },
-      {
-        name: "Sulagna Roy",
-        committees: ["Social Media / Collaboration"],
-        image: sulagnRoyImg
-      },
-      {
-        name: "Sreshtha Hira",
-        committees: ["Social Media / Collaboration", "Events Reports"],
-        image: sreshthaHiraImg
-      }
-    ]
-  },
-  {
-    name: "Graphics",
-    bgColor: "bg-purple-700",
-    members: [
-      {
-        name: "Rupsha Ghosal",
-        committees: ["Graphics"],
-        image: rupshaGhosalImg
-      },
-      {
-        name: "Nirmalya Kusum Ghosh",
-        committees: ["Graphics"],
-        image: nirmalyaKusumGhoshImg
-      },
       {
         name: "Iman Das",
-        committees: ["Graphics"],
-        image: imanDasImg
+        committees: ["Hardware"],
+        image: imanDasImg,
+        linkedin: "https://www.linkedin.com/in/iman-das-590553270?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
       {
-        name: "Anwesha Ghosh",
-        committees: ["Graphics"],
-        image: anweshaGhoshImg
-      }
-    ]
+        name: "Arkadeep Roy",
+        committees: ["Hardware"],
+        image: arkadeepRoyImg,
+        linkedin: "https://www.linkedin.com/in/arkadeeproy27",
+      },
+      {
+        name: "Vineet Sarkar",
+        committees: ["Hardware"],
+        image: vineetSarkarImg,
+        linkedin: "https://www.linkedin.com/in/vineet-sarkar-822242353?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      {
+        name: "Satyam Kumar",
+        committees: ["Hardware"],
+        image: satyamKumarImg,
+        linkedin: "https://www.linkedin.com/in/satyam-kumar-09b55a327?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      },
+    ],
   },
   {
     name: "Entrepreneurship",
     bgColor: "bg-indigo-700",
     members: [
       {
-        name: "Swastika Talukdar",
-        committees: ["Entrepreneurship", "Events Reports"],
-        image: swastikaTalukdarImg
+        name: "Richi Paul",
+        committees: ["Entrepreneurship"],
+        image: richiPaulImg,
+        linkedin: "https://www.linkedin.com/in/richi-paul-080b21372?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
       {
-        name: "Adrika Lahiri",
+        name: "Archisman Nebu",
         committees: ["Entrepreneurship"],
-        image: adrikaLahiriImg
+        image: archismanNebuImg,
+        linkedin: "https://www.linkedin.com/in/archisman-nebu-8b40a5375?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
       {
-        name: "Sumedha Ghosh",
+        name: "Tapas Dutta",
+        committees: ["Entrepreneurship", "Inventory"],
+        image: tapasDuttaImg,
+        linkedin: "https://www.linkedin.com/in/tapas-dutta-9030d?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      {
+        name: "Krishna Kant",
         committees: ["Entrepreneurship"],
-        image: sumedhaGhoshImg
-      }
-    ]
+        image: krishnaKantImg,
+        linkedin: "https://www.linkedin.com/in/krishna-kant-b12bb12aa?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+    ],
   },
   {
-    name: "Grant in Aid & Publications",
+    name: "Inventory",
+    bgColor: "bg-amber-700",
+    members: [
+      {
+        name: "Tapas Dutta",
+        committees: ["Inventory", "Entrepreneurship"],
+        image: tapasDuttaImg,
+        linkedin: "https://www.linkedin.com/in/tapas-dutta-9030d?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      {
+        name: "Ahana Halder",
+        committees: ["Inventory", "Graphics"],
+        image: ahanaHalderImg,
+        linkedin: "https://www.linkedin.com/in/ahana-halder-50b56738a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      {
+        name: "Shreyasi Samui",
+        committees: ["Inventory"],
+        image: shreyasiSamuiImg,
+        linkedin: "https://www.linkedin.com/in/shreyasi-samui-23784838b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+    ],
+  },
+  {
+    name: "Social Media",
+    bgColor: "bg-pink-700",
+    members: [
+      {
+        name: "Ashmit Bhadra",
+        committees: ["Social Media"],
+        image: ashmitBhadraImg,
+        linkedin: "https://www.linkedin.com/in/ashmit-bhadra-020044383?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      {
+        name: "Shubhranil Ghosh",
+        committees: ["Social Media", "Graphics"],
+        image: shubhranilGhoshImg,
+        linkedin: "https://www.linkedin.com/in/shubhranil-ghosh-05572624a",
+      },
+      {
+        name: "Deborpita Dhang",
+        committees: ["Social Media"],
+        image: deborpitaDhangImg,
+        linkedin: "https://www.linkedin.com/in/deborpita-dhang-b84a92389?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+    ],
+  },
+  {
+    name: "Graphics",
+    bgColor: "bg-purple-700",
+    members: [
+      {
+        name: "Sarvani Jhantu Saha",
+        committees: ["Graphics", "Management"],
+        image: sarvaniJhantuSahaImg,
+        linkedin: "https://www.linkedin.com/in/sarvani-saha-198811318",
+      },
+      {
+        name: "Shubhranil Ghosh",
+        committees: ["Graphics", "Social Media"],
+        image: shubhranilGhoshImg,
+        linkedin: "https://www.linkedin.com/in/shubhranil-ghosh-05572624a",
+      },
+      {
+        name: "Ahana Halder",
+        committees: ["Graphics", "Inventory"],
+        image: ahanaHalderImg,
+        linkedin: "https://www.linkedin.com/in/ahana-halder-50b56738a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+    ],
+  },
+  {
+    name: "Publications & Patents",
     bgColor: "bg-teal-700",
     members: [
       {
-        name: "Sanga Bhattacharya",
-        committees: ["Grant in Aid & Publications"],
-        image: sangaBhattacharyaImg
+        name: "Sangita Kanta",
+        committees: ["Publications & Patents", "Events"],
+        image: sangitaKantaImg,
+        linkedin: "https://www.linkedin.com/in/sangita-kanta-3aa0b4389",
       },
       {
-        name: "Rumani Sadhukhan",
-        committees: ["Grant in Aid & Publications"],
-        image: rumaniSadhukhanImg
+        name: "Nayonika Sarkar",
+        committees: ["Publications & Patents"],
+        image: nayonikaSarkarImg,
+        linkedin: "https://www.linkedin.com/in/nayonika-sarkar-a093b8391",
+        imagePosition: "center 45%",
       },
       {
-        name: "Souptik Biswas",
-        committees: ["Grant in Aid & Publications"],
-        image: souptikBiswasImg
+        name: "Ruparna Dey",
+        committees: ["Publications & Patents"],
+        image: ruparnaDeyImg,
+        linkedin: "https://www.linkedin.com/in/ruparna-dey-4425053a2?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
-      {
-        name: "Tanisha Chakrabarti",
-        committees: ["Grant in Aid & Publications"],
-        image: tanishaChakrabartiImg
-      }
-    ]
+    ],
   },
   {
     name: "Events",
     bgColor: "bg-cyan-700",
     members: [
       {
-        name: "Pratyush Kumar Dey",
+        name: "Trinayanee Saha",
         committees: ["Events"],
-        image: pratyushKumarDeyImg
+        image: trinayaneeSahaImg,
+        linkedin: "https://www.linkedin.com/in/trinayanee-saha-8b27b7388?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
       {
-        name: "Snehangshu De",
-        committees: ["Events", "Social Media / Collaboration"],
-        image: snehangshuDeImg
+        name: "Sangita Kanta",
+        committees: ["Events", "Publications & Patents"],
+        image: sangitaKantaImg,
+        linkedin: "https://www.linkedin.com/in/sangita-kanta-3aa0b4389",
       },
-      {
-        name: "Prayas Roy",
-        committees: ["Events"],
-        image: prayasRoyImg
-      }
-    ]
+    ],
   },
-  {
-    name: "Events Reports",
-    bgColor: "bg-slate-700",
-    members: [
-      {
-        name: "Swastika Talukdar",
-        committees: ["Entrepreneurship", "Events Reports"],
-        image: swastikaTalukdarImg
-      },
-      {
-        name: "Sreshtha Hira",
-        committees: ["Social Media / Collaboration", "Events Reports"],
-        image: sreshthaHiraImg
-      },
-      {
-        name: "Sayan Chatterjee",
-        committees: ["Events Reports"],
-        image: sayanChatterjeeImg
-      }
-    ]
-  }
 ];
 
 const facultyVariants = {
@@ -318,7 +335,7 @@ const facultyVariants = {
     if (colIndex === 1) xOffset = 50;  // Center left
     if (colIndex === 2) xOffset = -50; // Center right
     if (colIndex === 3) xOffset = -100; // Far right
-    
+
     return {
       opacity: 0,
       x: xOffset,
@@ -390,31 +407,31 @@ export default function People() {
                 className="h-full"
               >
                 <Card className="shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-iedc-blue overflow-hidden flex flex-col h-full group bg-white/50 backdrop-blur-sm">
-                {/* Faculty Photo (Large) */}
-                <div className="w-full h-64 md:h-72 relative overflow-hidden bg-gray-100">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
-                  />
-                </div>
-
-                <CardContent className="p-6 flex-1 flex flex-col relative z-10 bg-white">
-                  <div className="flex items-start justify-between mb-4 gap-4">
-                    <div>
-                      <h3 className="text-xl font-bold iedc-gray mb-1 group-hover:text-blue-700 transition-colors">{member.name}</h3>
-                      <p className="font-semibold text-blue-600 text-sm leading-tight">{member.designation}</p>
-                    </div>
-                    <div className={`flex-shrink-0 w-10 h-10 ${member.bgColor} rounded-full flex items-center justify-center shadow-md`}>
-                      <member.icon className="text-white h-5 w-5" />
-                    </div>
+                  {/* Faculty Photo (Large) */}
+                  <div className="w-full h-64 md:h-72 relative overflow-hidden bg-gray-100">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    />
                   </div>
 
-                  <div className="mt-auto pt-4 border-t border-gray-100">
-                    <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
-                  </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-6 flex-1 flex flex-col relative z-10 bg-white">
+                    <div className="flex items-start justify-between mb-4 gap-4">
+                      <div>
+                        <h3 className="text-xl font-bold iedc-gray mb-1 group-hover:text-blue-700 transition-colors">{member.name}</h3>
+                        <p className="font-semibold text-blue-600 text-sm leading-tight">{member.designation}</p>
+                      </div>
+                      <div className={`flex-shrink-0 w-10 h-10 ${member.bgColor} rounded-full flex items-center justify-center shadow-md`}>
+                        <member.icon className="text-white h-5 w-5" />
+                      </div>
+                    </div>
+
+                    <div className="mt-auto pt-4 border-t border-gray-100">
+                      <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
+                    </div>
+                  </CardContent>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -453,8 +470,8 @@ export default function People() {
                     else if (committee.bgColor === 'bg-slate-700') borderColor = 'border-slate-700';
 
                     return (
-                      <motion.div 
-                        key={memberIndex} 
+                      <motion.div
+                        key={memberIndex}
                         custom={{ index: memberIndex, total: committee.members.length }}
                         variants={studentVariants}
                         initial="hidden"
@@ -464,12 +481,22 @@ export default function People() {
                       >
                         {/* Full Circle Student Photo */}
                         <div className={`w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden mb-3 sm:mb-4 shadow-lg group-hover:shadow-2xl transition-all duration-300 border-4 ${borderColor} bg-gray-100 relative group-hover:-translate-y-2`}>
-                          <img
-                            src={member.image}
-                            alt={member.name}
-                            style={{ objectPosition: member.imagePosition || 'center 10%' }}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
+                          <div
+                            className="w-full h-full"
+                            style={{
+                              transform: member.imageScale ? `scale(${member.imageScale})` : undefined,
+                              transformOrigin: member.imagePosition || 'center 10%',
+                            }}
+                          >
+                            <img
+                              src={member.image}
+                              alt={member.name}
+                              loading="lazy"
+                              decoding="async"
+                              style={{ objectPosition: member.imagePosition || 'center 10%' }}
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                          </div>
                         </div>
 
                         {/* Details Outside Below */}
@@ -492,7 +519,7 @@ export default function People() {
                               </a>
                             )}
                           </div>
-                          
+
                           <div className="flex flex-wrap justify-center gap-1.5 mt-1">
                             {member.committees.slice(0, 2).map((comm, commIndex) => (
                               <Badge
