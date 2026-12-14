@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Lightbulb, Menu, X, ChevronDown } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import iedcLogo from "@assets/IEDC_Logo_1753773593525.png";
 import iemLogo from "@assets/iem_logo_1754317566104.png";
 import uemLogo from "@assets/uem_logo_1754317566102.png";
@@ -147,6 +147,14 @@ export default function Navigation() {
     );
   };
 
+  const activeSubItem = innovationSubItems.find(
+    (subItem) =>
+      location === subItem.path ||
+      (subItem.path === "/innovation/publications" &&
+        location.startsWith("/innovation/publications"))
+  );
+  const dropdownLabel = activeSubItem ? activeSubItem.name : "Innovation & Research";
+
   const isDropdownActive =
     (location.startsWith("/innovation") && location !== "/innovation/achievements") ||
     location === "/consultancy" ||
@@ -224,8 +232,19 @@ export default function Navigation() {
                         : "text-gray-900 dark:text-gray-100"
                         }`}
                     >
-                      Innovation & Research
-                      <ChevronDown className="ml-1 h-4 w-4" />
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={dropdownLabel}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="inline-block"
+                        >
+                          {dropdownLabel}
+                        </motion.span>
+                      </AnimatePresence>
+                      <ChevronDown className="ml-1 h-4 w-4 shrink-0" />
                     </span>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
@@ -233,17 +252,34 @@ export default function Navigation() {
                     onMouseEnter={handleDropdownEnter}
                     onMouseLeave={handleDropdownLeave}
                   >
-                    {innovationSubItems.map((subItem) => (
-                      <DropdownMenuItem
-                        key={subItem.path}
-                        asChild
-                        className="hover:bg-blue-50 rounded-lg cursor-pointer"
-                      >
-                        <Link href={subItem.path} className="w-full font-medium text-slate-800">
-                          {subItem.name}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
+                    {innovationSubItems.map((subItem) => {
+                      const isSubActive =
+                        location === subItem.path ||
+                        (subItem.path === "/innovation/publications" &&
+                          location.startsWith("/innovation/publications"));
+
+                      return (
+                        <DropdownMenuItem
+                          key={subItem.path}
+                          asChild
+                          className={`hover:bg-blue-50 rounded-lg cursor-pointer ${
+                            isSubActive ? "bg-blue-50/80" : ""
+                          }`}
+                        >
+                          <Link
+                            href={subItem.path}
+                            onClick={() => setIsDropdownOpen(false)}
+                            className={`w-full ${
+                              isSubActive
+                                ? "font-bold text-blue-700"
+                                : "font-medium text-slate-800"
+                            }`}
+                          >
+                            {subItem.name}
+                          </Link>
+                        </DropdownMenuItem>
+                      );
+                    })}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
