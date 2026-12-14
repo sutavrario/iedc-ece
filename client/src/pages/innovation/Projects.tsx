@@ -180,6 +180,17 @@ const PROJECT_VIDEOS: ProjectVideo[] = [
 
 const HARDWARE_PROTOTYPES: HardwarePrototype[] = [
   {
+    id: "proto-edutech",
+    title: "EDUTECH: LEARNING PLATFORM WITH DIGITAL TWINNING & EDUREPO",
+    domain: "Digital Twinning & EdTech",
+    status: "Award Winner",
+    team: "Sutavra Mitra, Srudyuti Dey",
+    mentors: "",
+    description: "",
+    specifications: [],
+    techStack: [],
+  },
+  {
     id: "proto-dso",
     title: "Portable Digital Storage Oscilloscope (DSO)",
     domain: "Instrumentation & Embedded Systems",
@@ -288,13 +299,10 @@ const DOMAINS_LIST = [
 
 export default function InnovationProjects() {
   const { toast } = useToast();
-  const [activeVideo, setActiveVideo] = useState<ProjectVideo>(PROJECT_VIDEOS[0]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomain, setSelectedDomain] = useState<string>("all");
   const [lightboxVideo, setLightboxVideo] = useState<ProjectVideo | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const cinemaStageRef = useRef<HTMLDivElement>(null);
 
   const filteredVideos = useMemo(() => {
     return PROJECT_VIDEOS.filter((video) => {
@@ -311,13 +319,6 @@ export default function InnovationProjects() {
       return matchesSearch && matchesDomain;
     });
   }, [searchQuery, selectedDomain]);
-
-  const handleSelectCinemaVideo = (video: ProjectVideo) => {
-    setActiveVideo(video);
-    if (cinemaStageRef.current) {
-      cinemaStageRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   const handleShareVideo = (video: ProjectVideo) => {
     const url = `https://www.youtube.com/watch?v=${video.youtubeId}`;
@@ -371,9 +372,6 @@ export default function InnovationProjects() {
     }
   };
 
-  const activeDomainMeta = getDomainColor(activeVideo.domain);
-  const ActiveDomainIcon = activeDomainMeta.icon;
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-blue-500 selection:text-white">
       {/* ========================================================================= */}
@@ -418,11 +416,11 @@ export default function InnovationProjects() {
             {/* Hero Quick Navigation */}
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
-                href="#cinema-stage"
+                href="#project-videos"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Play className="w-4 h-4 fill-white" />
-                Watch Featured Demos
+                Watch Project Demos
               </a>
 
               <a
@@ -451,16 +449,16 @@ export default function InnovationProjects() {
             className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-4xl mx-auto"
           >
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white">4+</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-white">{PROJECT_VIDEOS.length}</div>
               <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Video Demonstrations</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
               <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</div>
-              <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Working Physical Hardware</div>
+              <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Equal Project Showcase</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-blue-400">6+</div>
-              <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Laboratory Prototypes</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-blue-400">{HARDWARE_PROTOTYPES.length}</div>
+              <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Innovation Prototypes</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
               <div className="text-2xl sm:text-3xl font-extrabold text-purple-400">Multi-Lab</div>
@@ -471,167 +469,9 @@ export default function InnovationProjects() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. THE MAIN CINEMA STAGE (FEATURED THEATRE PLAYER) */}
+      {/* 2. VIDEO SHOWCASE CATALOG & GALLERY (EQUAL VALUE FOR EVERY PROJECT) */}
       {/* ========================================================================= */}
-      <section id="cinema-stage" ref={cinemaStageRef} className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-6 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
-              <Sparkles className="w-4 h-4" />
-              Featured Interactive Theatre
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Cinema Demonstration Stage
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Click any project video from the catalog below to stream it live on this interactive high-definition cinema player.
-          </p>
-        </div>
-
-        {/* The Theatre Player Card */}
-        <div className="rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-2xl overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            {/* Left 7 Columns: The 16:9 Cinema Player Screen */}
-            <div className="lg:col-span-7 bg-black relative flex items-center justify-center aspect-video w-full lg:aspect-auto lg:min-h-[480px]">
-              <iframe
-                key={activeVideo.youtubeId}
-                className="w-full h-full lg:min-h-[480px]"
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?rel=0`}
-                title={activeVideo.title}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-
-            {/* Right 5 Columns: Project Dossier & Specs */}
-            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-slate-900 to-slate-950 border-t lg:border-t-0 lg:border-l border-slate-800">
-              <div>
-                {/* Domain & Duration Pill */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <Badge variant="outline" className={`text-xs ${activeDomainMeta.badge}`}>
-                    <ActiveDomainIcon className="w-3.5 h-3.5 mr-1.5" />
-                    {activeVideo.domain}
-                  </Badge>
-
-                  <span className="text-xs text-slate-400 flex items-center gap-1.5 font-medium bg-slate-800/80 px-2.5 py-1 rounded-full">
-                    <Video className="w-3.5 h-3.5 text-blue-400" />
-                    HD Demonstration
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2 leading-snug">
-                  {activeVideo.title}
-                </h3>
-                {activeVideo.subtitle && (
-                  <p className="text-xs text-slate-400 font-medium mb-5">{activeVideo.subtitle}</p>
-                )}
-
-                {/* Synopsis */}
-                {activeVideo.description && (
-                  <p className="text-sm text-slate-300 leading-relaxed mb-6 font-light">
-                    {activeVideo.description}
-                  </p>
-                )}
-
-                {/* Key Technical Highlights */}
-                {activeVideo.highlights.length > 0 && (
-                  <div className="mb-6 space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Key Engineering Innovations
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-slate-300">
-                      {activeVideo.highlights.slice(0, 3).map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Hardware & Software Tech Stack */}
-                {activeVideo.techStack.length > 0 && (
-                  <div className="mb-6">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5 text-indigo-400" /> Technology & Sensor Stack
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeVideo.techStack.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Team & Mentors */}
-                <div className="pt-4 mt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
-                  <div>
-                    <strong className="text-slate-200">Team Members: </strong> {activeVideo.team}
-                  </div>
-                  {activeVideo.facultyMentors && (
-                    <div>
-                      <strong className="text-slate-200">Faculty Mentors: </strong> {activeVideo.facultyMentors}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-6 mt-6 border-t border-slate-800 flex flex-wrap items-center gap-3">
-                <Button
-                  onClick={() => setLightboxVideo(activeVideo)}
-                  variant="default"
-                  size="sm"
-                  className="flex-1 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md gap-1.5"
-                >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Theatre Lightbox</span>
-                </Button>
-
-                <a
-                  href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
-                >
-                  <Youtube className="w-3.5 h-3.5 text-red-400" />
-                  <span>YouTube</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" />
-                </a>
-
-                <Button
-                  onClick={() => handleShareVideo(activeVideo)}
-                  variant="outline"
-                  size="icon"
-                  title="Copy Video Link"
-                  aria-label="Copy Video Link"
-                  className="h-8 w-8 rounded-lg shrink-0 border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"
-                >
-                  {copiedId === activeVideo.id ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <Share2 className="w-3.5 h-3.5" />
-                  )}
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 3. VIDEO SHOWCASE CATALOG & GALLERY */}
-      {/* ========================================================================= */}
-      <section className="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+      <section id="project-videos" className="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
             <div>
@@ -668,11 +508,10 @@ export default function InnovationProjects() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredVideos.map((video) => {
               const domainMeta = getDomainColor(video.domain);
               const DomainIcon = domainMeta.icon;
-              const isCurrentlyPlaying = activeVideo.id === video.id;
 
               return (
                 <motion.div
@@ -682,15 +521,11 @@ export default function InnovationProjects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3 }}
-                  className={`group relative flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-xl overflow-hidden ${
-                    isCurrentlyPlaying
-                      ? "border-blue-500 ring-2 ring-blue-500/30"
-                      : "border-slate-200 dark:border-slate-800 hover:border-blue-400/50"
-                  }`}
+                  className="group relative flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-400/50 transition-all duration-300 shadow-sm hover:shadow-xl overflow-hidden"
                 >
                   {/* YouTube Thumbnail with Play Button Overlay */}
                   <div
-                    onClick={() => handleSelectCinemaVideo(video)}
+                    onClick={() => setLightboxVideo(video)}
                     className="relative aspect-video bg-black overflow-hidden cursor-pointer"
                   >
                     <img
@@ -703,13 +538,6 @@ export default function InnovationProjects() {
                         <Play className="w-5 h-5 fill-white ml-0.5" />
                       </div>
                     </div>
-
-                    {isCurrentlyPlaying && (
-                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600 text-white flex items-center gap-1 shadow-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                        Now On Stage
-                      </span>
-                    )}
 
                     <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-black/80 text-white">
                       YouTube HD
@@ -727,7 +555,7 @@ export default function InnovationProjects() {
                       </div>
 
                       <h3
-                        onClick={() => handleSelectCinemaVideo(video)}
+                        onClick={() => setLightboxVideo(video)}
                         className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 mb-2 cursor-pointer"
                       >
                         {video.title}
@@ -760,23 +588,28 @@ export default function InnovationProjects() {
                     {/* Bottom Action Bar */}
                     <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                       <Button
-                        onClick={() => handleSelectCinemaVideo(video)}
+                        onClick={() => setLightboxVideo(video)}
                         variant="default"
                         size="sm"
-                        className="flex-1 text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white shadow-sm"
+                        className="flex-1 text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white shadow-sm gap-1.5"
                       >
-                        {isCurrentlyPlaying ? "Streaming Above" : "Stream on Stage"}
+                        <Play className="w-3.5 h-3.5" />
+                        <span>Watch Demo</span>
                       </Button>
 
                       <Button
-                        onClick={() => setLightboxVideo(video)}
+                        onClick={() => handleShareVideo(video)}
                         variant="outline"
                         size="icon"
-                        title="Open Lightbox"
-                        aria-label={`Open ${video.title} in lightbox`}
+                        title="Copy Video Link"
+                        aria-label={`Copy YouTube link for ${video.title}`}
                         className="h-8 w-8 rounded-lg shrink-0 border-slate-200 dark:border-slate-700"
                       >
-                        <Maximize2 className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+                        {copiedId === video.id ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        ) : (
+                          <Share2 className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+                        )}
                       </Button>
                     </div>
                   </div>
@@ -828,43 +661,51 @@ export default function InnovationProjects() {
                   {proto.title}
                 </h3>
 
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                  {proto.description}
-                </p>
+                {proto.description && (
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    {proto.description}
+                  </p>
+                )}
 
                 {/* Key Specs */}
-                <div className="mb-4 space-y-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
-                    Bench Specifications
-                  </div>
-                  {proto.specifications.slice(0, 3).map((spec, i) => (
-                    <div key={i} className="flex items-start gap-1.5 text-slate-700 dark:text-slate-300 text-[11px]">
-                      <Check className="w-3 h-3 text-emerald-500 mt-0.5 shrink-0" />
-                      <span>{spec}</span>
+                {proto.specifications.length > 0 && (
+                  <div className="mb-4 space-y-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                      Bench Specifications
                     </div>
-                  ))}
-                </div>
+                    {proto.specifications.slice(0, 3).map((spec, i) => (
+                      <div key={i} className="flex items-start gap-1.5 text-slate-700 dark:text-slate-300 text-[11px]">
+                        <Check className="w-3 h-3 text-emerald-500 mt-0.5 shrink-0" />
+                        <span>{spec}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Tech Chips */}
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {proto.techStack.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {proto.techStack.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mb-4">
+                    {proto.techStack.map((tech, i) => (
+                      <span
+                        key={i}
+                        className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 space-y-0.5">
                 <div>
-                  <strong className="text-slate-700 dark:text-slate-300">Team: </strong> {proto.team}
+                  <strong className="text-slate-700 dark:text-slate-300">Team Members: </strong> {proto.team}
                 </div>
-                <div>
-                  <strong className="text-slate-700 dark:text-slate-300">Mentor: </strong> {proto.mentors}
-                </div>
+                {proto.mentors && (
+                  <div>
+                    <strong className="text-slate-700 dark:text-slate-300">Mentor: </strong> {proto.mentors}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

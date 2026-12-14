@@ -13,6 +13,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
+import { EXTRA_IN_HOUSE_GRANTS } from "@/data/inHouseGrants";
 import {
   Search,
   Filter,
@@ -473,6 +474,7 @@ const RESEARCH_PROJECTS: SponsoredProject[] = [
     abstract: "Focused ion beam defect engineering in monolayer graphene inducing localized magnetic moments for spin-valve and non-volatile spintronic storage devices.",
     impact: "Contributes fundamental scientific data for room-temperature 2D spintronic logic and memory applications.",
   },
+  ...EXTRA_IN_HOUSE_GRANTS,
 ];
 
 const DOMAINS_LIST: { id: ProjectDomain | "all"; label: string; icon: any; color: string }[] = [
