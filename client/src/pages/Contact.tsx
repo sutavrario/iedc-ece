@@ -1,10 +1,7 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import {
   Accordion,
@@ -16,59 +13,19 @@ import {
   MapPin,
   Phone,
   Mail,
-  Send,
   Clock,
-  Sparkles,
   Copy,
   Check,
   ExternalLink,
-  MessageSquare,
-  User,
   Building2,
-  CheckCircle2,
   ArrowRight,
-  Loader2,
-  ShieldCheck,
   Zap,
   HelpCircle,
-  Lightbulb,
-  GraduationCap,
-  Briefcase,
   Users,
 } from "lucide-react";
 import { FaInstagram, FaLinkedinIn, FaTwitter, FaFacebookF } from "react-icons/fa";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
-
-const INQUIRY_CATEGORIES = [
-  { id: "general", label: "General Inquiry", icon: HelpCircle, placeholderSubject: "General inquiry regarding IEDC ECE" },
-  { id: "startup", label: "Startup & Incubation", icon: RocketIcon, placeholderSubject: "Applying for project incubation & seed support" },
-  { id: "research", label: "Research & Grants", icon: Lightbulb, placeholderSubject: "Research collaboration or grant consultation" },
-  { id: "mentorship", label: "Student Mentorship", icon: GraduationCap, placeholderSubject: "Mentorship & student innovation program" },
-  { id: "industry", label: "Industry Partnership", icon: Briefcase, placeholderSubject: "Industry tie-up & R&D sponsorship inquiry" },
-];
-
-function RocketIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-      <path d="M12 9v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-    </svg>
-  );
-}
 
 const FAQ_ITEMS = [
   {
@@ -124,32 +81,7 @@ const itemVariants = {
 
 export default function Contact() {
   const { toast } = useToast();
-  const [selectedCategory, setSelectedCategory] = useState("general");
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    subject: INQUIRY_CATEGORIES[0].placeholderSubject,
-    message: "",
-  });
-
-  const handleCategorySelect = (categoryId: string) => {
-    setSelectedCategory(categoryId);
-    const cat = INQUIRY_CATEGORIES.find((c) => c.id === categoryId);
-    if (cat && (!formData.subject || INQUIRY_CATEGORIES.some((c) => c.placeholderSubject === formData.subject))) {
-      setFormData((prev) => ({ ...prev, subject: cat.placeholderSubject }));
-    }
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
@@ -161,53 +93,6 @@ export default function Contact() {
     setTimeout(() => {
       setCopiedField(null);
     }, 2500);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formData.firstName.trim() || !formData.email.trim() || !formData.message.trim()) {
-      toast({
-        title: "Required fields missing",
-        description: "Please provide your first name, email address, and a message.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      toast({
-        title: "Invalid email",
-        description: "Please provide a valid email address.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    // Simulate polished API submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      toast({
-        title: "Message successfully transmitted",
-        description: "Thank you for reaching out! Our team will respond within 24 hours.",
-      });
-    }, 1100);
-  };
-
-  const resetForm = () => {
-    setIsSubmitted(false);
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      subject: INQUIRY_CATEGORIES.find((c) => c.id === selectedCategory)?.placeholderSubject || "",
-      message: "",
-    });
   };
 
   return (
@@ -306,48 +191,7 @@ export default function Contact() {
         </motion.div>
       </section>
 
-      {/* Inquiry Topic Selection Pill Bar */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="bg-white/80 backdrop-blur-xl border border-blue-100/80 p-2 sm:p-2.5 rounded-2xl shadow-sm"
-        >
-          <div className="text-xs uppercase tracking-wider font-semibold text-slate-600 px-3 pt-1 pb-2">
-            Select Your Inquiry Topic:
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {INQUIRY_CATEGORIES.map((category) => {
-              const Icon = category.icon;
-              const isActive = selectedCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  onClick={() => handleCategorySelect(category.id)}
-                  className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? "text-white shadow-md shadow-blue-900/20"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeCategoryBg"
-                      className="absolute inset-0 bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 rounded-xl -z-10"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                  <Icon className={`w-4 h-4 ${isActive ? "text-cyan-300" : "text-slate-500"}`} />
-                  <span>{category.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Main Grid: Info Hub (Left) + Smart Form (Right) */}
+      {/* Main Grid: Contact Info Hub */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Connect Hub */}
@@ -355,7 +199,7 @@ export default function Contact() {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-6 space-y-6"
           >
             {/* Address Card */}
             <motion.div variants={itemVariants}>
@@ -517,7 +361,15 @@ export default function Contact() {
                 </CardContent>
               </Card>
             </motion.div>
+          </motion.div>
 
+          {/* Right Column: Social Media & Location Map */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-6 space-y-6"
+          >
             {/* Social Media Connect Hub */}
             <motion.div variants={itemVariants}>
               <Card className="border border-slate-200/80 bg-white/80 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-2xl overflow-hidden">
@@ -600,7 +452,7 @@ export default function Contact() {
                   title="IEDC ECE Location Map"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.0927827829765!2d88.4312061!3d22.5756345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275af1400e99d%3A0xe54261899a19c595!2sGodrej%20Genesis!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                   width="100%"
-                  height="190"
+                  height="260"
                   style={{ border: 0 }}
                   allowFullScreen={false}
                   loading="lazy"
@@ -609,244 +461,6 @@ export default function Contact() {
                 />
               </div>
             </motion.div>
-          </motion.div>
-
-          {/* Right Column: Premium Interactive Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-7"
-          >
-            <div className="relative">
-              {/* Decorative Subtle Glowing Border Aura */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400 rounded-3xl blur-xl opacity-20 -z-10" />
-
-              <Card className="border border-slate-200/90 bg-white/95 backdrop-blur-2xl shadow-[0_20px_60px_rgba(30,58,138,0.08)] rounded-3xl overflow-hidden">
-                <CardContent className="p-6 sm:p-10">
-                  <AnimatePresence mode="wait">
-                    {!isSubmitted ? (
-                      <motion.div
-                        key="form"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <div className="flex items-center justify-between mb-8 pb-6 border-b border-slate-100">
-                          <div>
-                            <div className="flex items-center gap-2 mb-2">
-                              <span className="p-1.5 rounded-lg bg-blue-100 text-blue-800">
-                                <Sparkles className="w-4 h-4" />
-                              </span>
-                              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                                Send a Message
-                              </h2>
-                            </div>
-                            <p className="text-sm text-slate-500">
-                              Fill in your details below and our team will get in touch directly.
-                            </p>
-                          </div>
-                          <Badge className="bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 text-xs py-1 px-3 hidden sm:inline-flex">
-                            Direct Channel
-                          </Badge>
-                        </div>
-
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                          {/* Name Fields */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div className="space-y-2">
-                              <Label htmlFor="firstName" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <User className="w-3.5 h-3.5 text-blue-600" />
-                                First Name <span className="text-rose-500">*</span>
-                              </Label>
-                              <Input
-                                id="firstName"
-                                name="firstName"
-                                value={formData.firstName}
-                                onChange={handleInputChange}
-                                placeholder="e.g. Sagnik"
-                                required
-                                className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl py-5 transition-all text-sm font-medium"
-                              />
-                            </div>
-
-                            <div className="space-y-2">
-                              <Label htmlFor="lastName" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <User className="w-3.5 h-3.5 text-blue-600" />
-                                Last Name
-                              </Label>
-                              <Input
-                                id="lastName"
-                                name="lastName"
-                                value={formData.lastName}
-                                onChange={handleInputChange}
-                                placeholder="e.g. Chakraborty"
-                                className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl py-5 transition-all text-sm font-medium"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Email & Phone */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div className="space-y-2">
-                              <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <Mail className="w-3.5 h-3.5 text-blue-600" />
-                                Email Address <span className="text-rose-500">*</span>
-                              </Label>
-                              <Input
-                                id="email"
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleInputChange}
-                                placeholder="sagnik@example.com"
-                                required
-                                className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl py-5 transition-all text-sm font-medium"
-                              />
-                            </div>
-
-                            <div className="space-y-2">
-                              <Label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <Phone className="w-3.5 h-3.5 text-blue-600" />
-                                Phone Number <span className="text-slate-600 font-normal">(Optional)</span>
-                              </Label>
-                              <Input
-                                id="phone"
-                                type="tel"
-                                name="phone"
-                                value={formData.phone}
-                                onChange={handleInputChange}
-                                placeholder="+91 98765 43210"
-                                className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl py-5 transition-all text-sm font-medium"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Subject */}
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between">
-                              <Label htmlFor="subject" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
-                                Subject / Purpose
-                              </Label>
-                              <span className="text-[11px] text-blue-600 font-medium">
-                                Topic: {INQUIRY_CATEGORIES.find((c) => c.id === selectedCategory)?.label}
-                              </span>
-                            </div>
-                            <Input
-                              id="subject"
-                              name="subject"
-                              value={formData.subject}
-                              onChange={handleInputChange}
-                              placeholder="Inquiry Subject"
-                              className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl py-5 transition-all text-sm font-medium"
-                            />
-                          </div>
-
-                          {/* Message */}
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between">
-                              <Label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
-                                Your Message <span className="text-rose-500">*</span>
-                              </Label>
-                              <span className="text-xs text-slate-600">
-                                {formData.message.length} chars
-                              </span>
-                            </div>
-                            <Textarea
-                              id="message"
-                              name="message"
-                              rows={5}
-                              value={formData.message}
-                              onChange={handleInputChange}
-                              placeholder="Describe your inquiry, project proposal, incubation query, or collaboration concept in detail..."
-                              required
-                              className="bg-slate-50/80 border-slate-200/90 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 rounded-xl resize-none transition-all text-sm font-medium leading-relaxed"
-                            />
-                          </div>
-
-                          {/* Submit Button */}
-                          <div className="pt-2">
-                            <motion.button
-                              whileHover={{ scale: 1.015 }}
-                              whileTap={{ scale: 0.985 }}
-                              type="submit"
-                              disabled={isSubmitting}
-                              className="w-full relative group overflow-hidden bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 hover:from-blue-800 hover:to-indigo-950 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-blue-900/25 transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-75 disabled:cursor-not-allowed"
-                            >
-                              <div className="absolute inset-0 w-1/2 h-full bg-white/20 skew-x-[-20deg] -translate-x-[200%] group-hover:translate-x-[400%] transition-transform duration-1000 ease-out pointer-events-none" />
-
-                              {isSubmitting ? (
-                                <>
-                                  <Loader2 className="w-5 h-5 animate-spin text-cyan-300" />
-                                  <span>Transmitting Message...</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span>Transmit Inquiry</span>
-                                  <Send className="w-4 h-4 text-cyan-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
-                                </>
-                              )}
-                            </motion.button>
-                          </div>
-
-                          {/* Privacy & Trust Notice */}
-                          <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-1">
-                            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                            <span>Your communication is private and handled strictly by IEDC administrators.</span>
-                          </div>
-                        </form>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="success"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.4 }}
-                        className="py-12 px-4 text-center"
-                      >
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
-                          className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20"
-                        >
-                          <CheckCircle2 className="w-10 h-10" />
-                        </motion.div>
-
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
-                          Message Received!
-                        </h3>
-                        <p className="text-slate-600 max-w-md mx-auto mb-8 text-sm sm:text-base leading-relaxed">
-                          Thank you for connecting with <span className="font-semibold text-blue-900">IEDC ECE</span>.
-                          Our coordination cell will review your message and reply back to{" "}
-                          <span className="font-mono text-slate-800 font-semibold">{formData.email}</span> within 24 hours.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                          <Button
-                            onClick={resetForm}
-                            variant="outline"
-                            className="rounded-xl border-slate-300 text-slate-700 hover:bg-slate-100"
-                          >
-                            Send Another Message
-                          </Button>
-                          <Link href="/about">
-                            <Button className="rounded-xl bg-blue-700 hover:bg-blue-800 text-white gap-2">
-                              <span>Explore About Us</span>
-                              <ArrowRight className="w-4 h-4" />
-                            </Button>
-                          </Link>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </CardContent>
-              </Card>
-            </div>
           </motion.div>
         </div>
       </section>
