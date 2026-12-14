@@ -53,8 +53,8 @@ const facultyMembers = [
   },
   {
     name: "Dr. Subhabrata Banerjee",
-    designation: "Professor and Coordinator IEDC ECE",
-    bio: "Oversees the Innovation and Entrepreneurship Development Cell (IEDC) within the Electronics and Communications Engineering department, driving student-driven projects, patents, and product development.",
+    designation: "Professor, Assistant HOD and Coordinator IEDC",
+    bio: "Oversees the Innovation and Entrepreneurship Development Center (IEDC) within the Electronics and Communications Engineering department, driving student-driven projects, patents, and product development.",
     image: drSubhabrataImg,
     icon: Users,
     bgColor: "bg-green-600",

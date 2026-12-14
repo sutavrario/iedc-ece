@@ -1,161 +1,133 @@
-# IEDC IEM Salt Lake - Innovation and Entrepreneurship Development Center
+# IEDC ECE — IEM Salt Lake
 
-A modern full-stack web application for the Innovation and Entrepreneurship Development Center (IEDC) at IEM Salt Lake. This platform showcases the center's mission, team, incubated startups, research activities, and events.
+Official web platform for the **Innovation and Entrepreneurship Development Center (IEDC), Department of Electronics & Communication Engineering (ECE), Institute of Engineering & Management (IEM), Salt Lake, Kolkata**.
 
-## Features
+Built with React, TypeScript, Vite, Tailwind CSS, and Express.js, the platform showcases faculty and student leadership, funded research, patents, publications, incubated startups, industry consultancy engagements, achievements, flagship events, and an installable mobile/tablet Progressive Web App (PWA) experience.
 
-- **Modern Tech Stack**: React 18 with TypeScript, Express.js backend
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Component Library**: shadcn/ui for consistent, accessible UI components
-- **Database Integration**: Drizzle ORM with PostgreSQL support
-- **Fast Development**: Vite for lightning-fast hot module replacement
+---
+
+## Key Features
+
+- **Home & Opportunities Hub**
+  - Preloaded hero slideshow, institutional branding, quick navigation cards, and impact counters.
+  - **Opportunities** section featuring **Startup Funding**, **Grant Aid**, and **Internships** (backed by Notion API integration with built-in fallback data).
+- **People & Committees (`/people`)**
+  - Faculty leadership profiles and 10 student committees (*Operation, Software, Management, Hardware, Entrepreneurship, Inventory, Social Media, Graphics, Publications & Patents, Events*) with direct LinkedIn links.
+- **Innovation & Research**
+  - **Research Verticals** (`/research-verticals`) — Core ECE research focus areas.
+  - **Sponsored Research** (`/innovation/grants`) — Separated into **Govt.** (ISRO Respond project with Jadavpur University) and **In-house** (IEM Grant-in-Aid & Industry MoU projects), with search, domain filters, dossier modals, and CSV export.
+  - **Projects** (`/innovation/projects`) — Equal-value showcase of student & faculty video demonstrations (YouTube) and hardware/embedded prototypes.
+  - **Patents** (`/innovation/patents`) — Indian IPO patents and UK IPO registered designs with search, status/jurisdiction filters, dossier modals, and CSV export.
+  - **Publications** (`/innovation/publications`) — **Journals**, **Conferences**, and **Books & Book Chapters** organized by academic year, each with **CSV export** (all years or per academic year).
+  - **Start-ups** (`/innovation/startups`) — Incubated student ventures (*EDUTECH AI*, *ARGUS*, *AsPER*).
+  - **Consultancy** (`/consultancy`) — IEDC ECE Lab consultancy engagements (*Xensara Inc., USA*, *SARACA Solutions*, *GreenAI Services Pvt. Ltd.*) and financial summary.
+- **Achievements (`/innovation/achievements`)**
+  - Student innovation honors across *Tata Young Innovator*, *Viksit Bharat Young Leaders Dialogue*, *SBI Youth Ideathon*, and *বাংলা ভাষায় বিজ্ঞান সম্মেলন*.
+- **Events & Gallery (`/events`, `/gallery`)**
+  - Dedicated pages for *Bengal E-Summit (2024, 2025, 2026)*, *The Triwizard Trials 2025*, and *National Science Day 2024*.
+  - Chronological multi-event photo gallery with event filter pills and lightbox viewer.
+- **Responsive Design & PWA Support**
+  - Optimized for phone, iPad/tablet, and desktop viewports with WCAG 2.1 AA contrast and keyboard navigation.
+  - **Add to Home Screen** (`manifest.webmanifest`, service worker `sw.js`, iOS Safari & Android Chrome install guide) surfaced on mobile/tablet browsers.
+
+---
+
+## Tech Stack
+
+### Frontend
+- **React 18** + **TypeScript**
+- **Vite** for fast development and production bundling
+- **Tailwind CSS** + **shadcn/ui** (Radix UI primitives)
+- **Framer Motion** for animations and transitions
+- **Wouter** for client-side routing
+- **TanStack Query** for API state management
+
+### Backend & Tooling
+- **Express.js** + **TypeScript** (`server/` and `api/` for Vercel serverless deployment)
+- **Notion SDK (`@notionhq/client`)** for live opportunities data
+- **Drizzle ORM** + **Zod** (optional PostgreSQL or in-memory storage)
+
+---
 
 ## Project Structure
 
+```text
+ECE/
+├── api/                         # Vercel serverless entrypoints
+├── attached_assets/             # Faculty, student, achievement & event media
+├── client/
+│   ├── index.html               # HTML template + PWA meta tags
+│   ├── public/                  # Static PWA assets (manifest.webmanifest, sw.js, icons/)
+│   └── src/
+│       ├── assets/              # Bundled event & gallery images
+│       ├── components/          # Layout, Navigation, Footer, InstallAppButton, UI primitives
+│       ├── data/                # Publications & In-house Grant-in-Aid datasets
+│       ├── lib/                 # Query client & shared CSV export helper
+│       └── pages/               # Home, About, People, Events, Gallery, Consultancy & Innovation pages
+├── server/                      # Express app, Vite middleware, routes & storage
+├── shared/                      # Shared TypeScript schemas
+├── package.json
+└── vercel.json
 ```
-iedc_website
-├── client/                 # Frontend React application
-│   ├── src/               # React components and pages
-│   └── index.html         # Main HTML template
-├── server/                # Backend Express.js application
-│   ├── index.ts          # Server entry point
-│   ├── routes.ts         # API routes
-│   └── storage.ts        # Data storage layer
-├── shared/               # Shared TypeScript schemas
-├── attached_assets/      # Static assets and data files
-└── dist/                # Production build output
-```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-- PostgreSQL database (optional, uses memory storage by default)
+- **Node.js** `>= 18`
+- **npm**
 
 ### Installation
 
-1. Clone the repository:
-
 ```bash
-git clone <your-repo-url>
-cd iedc-website
-```
-
-2. Install dependencies:
-
-```bash
+git clone https://github.com/sutavrario/iedc-ece.git
+cd iedc-ece
 npm install
 ```
 
-3. Set up environment variables (optional):
+### Environment Variables (Optional)
+Create a `.env` file in the root directory if using Notion sync or PostgreSQL:
 
-```bash
-# Create .env file for database configuration
+```env
+NOTION_TOKEN=your_notion_integration_token
 DATABASE_URL=your_postgresql_connection_string
 ```
 
-### Development
-
-#### Option 1: Full-stack development (recommended for production testing)
+### Running Locally
 
 ```bash
-npm run build
-npm start
+# Start full-stack dev server (Express + Vite HMR) on http://localhost:5000
+npm run dev
 ```
 
-The application will be available at `http://localhost:5000`
+Additional development scripts:
+- `npm run dev:vite` — Frontend-only Vite server (`http://localhost:5173`)
+- `npm run dev:server` — Backend Express server
 
-#### Option 2: Frontend-only development (faster for UI development)
+### Production Build & Type Check
 
 ```bash
-npm run dev:vite
+npm run check   # TypeScript type check (tsc)
+npm run build   # Builds frontend (dist/public) and server bundle (dist/index.js)
+npm start       # Starts production server
 ```
 
-The frontend will be available at `http://localhost:5173`
-Note: API calls will need to be proxied or mocked in this mode.
-
-#### Option 3: Separate frontend and backend (for API development)
-
-Terminal 1 (Backend):
-
-```bash
-npm run dev:server
-```
-
-Terminal 2 (Frontend):
-
-```bash
-npm run dev:vite
-```
-
-### Building for Production
-
-1. Build the application:
-
-```bash
-npm run build
-```
-
-2. Start the production server:
-
-```bash
-npm start
-```
+---
 
 ## Available Scripts
 
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run check` - Type check with TypeScript
-- `npm run db:push` - Push database schema changes
+| Script | Description |
+| :--- | :--- |
+| `npm run dev` | Run full-stack development server with hot reload |
+| `npm run build` | Build frontend (`vite build`) and backend (`esbuild`) |
+| `npm run vercel-build` | Build frontend static assets for Vercel |
+| `npm start` | Start production Express server |
+| `npm run check` | Run TypeScript compiler check (`tsc`) |
+| `npm run db:push` | Push Drizzle schema to PostgreSQL |
 
-## Deployment
-
-### AWS EC2 Deployment
-
-1. Clone the repository on your EC2 instance
-2. Install Node.js (v18 or higher)
-3. Install dependencies: `npm install`
-4. Set environment variables (optional): `export DATABASE_URL=your_db_url`
-5. Build the application: `npm run build`
-6. Start the production server: `npm start`
-
-For production, consider using a process manager like PM2:
-
-```bash
-npm install -g pm2
-pm2 start dist/index.js --name "iedc-website"
-```
-
-## Technology Stack
-
-### Frontend
-
-- **React 18** with TypeScript
-- **Vite** for build tooling and development server
-- **Tailwind CSS** for styling
-- **shadcn/ui** component library
-- **TanStack Query** for server state management
-- **Wouter** for client-side routing
-
-### Backend
-
-- **Express.js** with TypeScript
-- **Drizzle ORM** for database operations
-- **Zod** for schema validation
-- **Memory storage** with PostgreSQL support
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+---
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT License
