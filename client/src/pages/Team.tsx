@@ -46,7 +46,7 @@ const facultyMembers = [
   {
     name: "Dr. Malay Gangopadhyay",
     designation: "Vice Principal, Institute of Engineering and Management",
-    bio: "Leads the Electronics and Communications Engineering department, fostering research and innovation in engineering technologies.",
+    bio: "Provides strategic leadership in academic excellence, institutional governance, and industry-academia collaboration, while championing research, patenting, and innovation in engineering and technology across the Institution.",
     image: drMalayImg,
     icon: Building,
     bgColor: "bg-iedc-blue",
