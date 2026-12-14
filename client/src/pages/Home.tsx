@@ -476,8 +476,12 @@ export default function Home() {
                       </div>
                       <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-black text-teal-800 shadow-inner">
-                            {item.company?.charAt(0) || "I"}
+                          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-0.5 shadow-sm shrink-0">
+                            <img
+                              src={iedcLogo}
+                              alt="IEDC ECE Logo"
+                              className="w-full h-full object-contain"
+                            />
                           </div>
                           <span className="font-bold text-slate-700 text-sm">{item.company}</span>
                         </div>
@@ -511,8 +515,12 @@ export default function Home() {
                           </div>
                           <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
                             <div className="flex items-center gap-2">
-                              <div className="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-black text-teal-800 shadow-inner">
-                                {item.company?.charAt(0) || "I"}
+                              <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-0.5 shadow-sm shrink-0">
+                                <img
+                                  src={iedcLogo}
+                                  alt="IEDC ECE Logo"
+                                  className="w-full h-full object-contain"
+                                />
                               </div>
                               <span className="font-bold text-slate-700 text-sm">{item.company}</span>
                             </div>
