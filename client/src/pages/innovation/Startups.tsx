@@ -25,6 +25,9 @@ const startups: StartupItem[] = [
     license: "LICENSE NO.- PENDING",
     objective: "Online Education Platform with Digital Twin and ERP Model",
     website: "https://edutech-frontend.vercel.app/",
+    achievements: [
+      "বাংলা ভাষায় বিজ্ঞান সম্মেলন – 1st Runner Up",
+    ],
     color: "from-blue-500 to-indigo-600"
   },
   {
