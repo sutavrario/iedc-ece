@@ -53,7 +53,8 @@ export interface ProjectVideo {
     | "Space & Embedded Optics"
     | "Environmental IoT"
     | "Autonomous AgriTech & Robotics"
-    | "Edge AI & Embedded Vision";
+    | "Edge AI & Embedded Vision"
+    | "Digital Twinning & EdTech";
   duration: string;
   team: string;
   facultyMentors: string;
@@ -176,20 +177,24 @@ const PROJECT_VIDEOS: ProjectVideo[] = [
     impact: "Prevents cattle straying and road hazards while reducing labor costs for rural livestock cooperatives by over 50%.",
     featured: true,
   },
+  {
+    id: "vid-edutech",
+    youtubeId: "KQAimG68pOM",
+    title: "EDUTECH: LEARNING PLATFORM WITH DIGITAL TWINNING & EDUREPO",
+    subtitle: "",
+    domain: "Digital Twinning & EdTech",
+    duration: "Demo Video",
+    team: "Sutavra Mitra, Srudyuti Dey",
+    facultyMentors: "",
+    description: "",
+    highlights: [],
+    techStack: [],
+    impact: "",
+    featured: true,
+  },
 ];
 
 const HARDWARE_PROTOTYPES: HardwarePrototype[] = [
-  {
-    id: "proto-edutech",
-    title: "EDUTECH: LEARNING PLATFORM WITH DIGITAL TWINNING & EDUREPO",
-    domain: "Digital Twinning & EdTech",
-    status: "Award Winner",
-    team: "Sutavra Mitra, Srudyuti Dey",
-    mentors: "",
-    description: "",
-    specifications: [],
-    techStack: [],
-  },
   {
     id: "proto-dso",
     title: "Portable Digital Storage Oscilloscope (DSO)",
@@ -295,6 +300,7 @@ const DOMAINS_LIST = [
   { id: "Environmental IoT", label: "Environmental IoT", icon: Leaf },
   { id: "Autonomous AgriTech & Robotics", label: "AgriTech & Robotics", icon: Brain },
   { id: "Edge AI & Embedded Vision", label: "Edge AI & Vision", icon: Cpu },
+  { id: "Digital Twinning & EdTech", label: "Digital Twinning & EdTech", icon: Layers },
 ];
 
 export default function InnovationProjects() {
@@ -362,6 +368,12 @@ export default function InnovationProjects() {
           badge: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30",
           glow: "from-blue-500 to-indigo-600",
           icon: Cpu,
+        };
+      case "Digital Twinning & EdTech":
+        return {
+          badge: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/30",
+          glow: "from-indigo-500 to-purple-600",
+          icon: Layers,
         };
       default:
         return {
