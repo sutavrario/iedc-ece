@@ -1,8 +1,11 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, BookOpen, ExternalLink, Calendar, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { User, BookOpen, ExternalLink, Calendar, FileText, FileSpreadsheet } from "lucide-react";
 import { motion } from "framer-motion";
 import { journalPublications2025To2026 } from "@/data/publications-2025-2026";
+import { useToast } from "@/hooks/use-toast";
+import { downloadCsv } from "@/lib/csv";
 
 type JournalPublication = {
   paper: string;
@@ -417,6 +420,38 @@ const journalData: AcademicYearData[] = [
 ];
 
 export default function InnovationJournal() {
+  const { toast } = useToast();
+
+  const handleExportCsv = (targetYear?: AcademicYearData) => {
+    const groups = targetYear ? [targetYear] : journalData;
+    const rows = groups.flatMap((group) =>
+      group.publications.map((pub) => [
+        group.year,
+        pub.paper,
+        pub.authors,
+        pub.journal,
+        pub.volume || "",
+        pub.pages || "",
+        pub.year || "",
+        pub.indexing || "",
+        pub.doi || "",
+      ])
+    );
+
+    const suffix = targetYear
+      ? targetYear.year.replace(/[^a-zA-Z0-9]+/g, "_")
+      : "All_Years";
+    downloadCsv(
+      `IEDC_ECE_Journal_Publications_${suffix}.csv`,
+      ["Academic Year", "Paper Title", "Authors", "Journal", "Volume", "Pages", "Year", "Indexing", "DOI"],
+      rows
+    );
+    toast({
+      title: "CSV Downloaded",
+      description: `Exported ${rows.length} journal publication records.`,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gray-50/50">
       {/* Hero Section */}
@@ -436,9 +471,17 @@ export default function InnovationJournal() {
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
               Journal Publications
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto font-light leading-relaxed mb-8">
               Research published in high-impact peer-reviewed academic journals.
             </p>
+            <Button
+              type="button"
+              onClick={() => handleExportCsv()}
+              className="bg-white text-blue-950 hover:bg-blue-50 font-bold rounded-full px-6 py-5 shadow-lg gap-2"
+            >
+              <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+              <span>Download All Journal Details (CSV)</span>
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -447,12 +490,22 @@ export default function InnovationJournal() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {journalData.map((yearData, yearIndex) => (
             <div key={yearIndex} className="mb-20">
-              <div className="mb-10 flex items-center gap-4">
+              <div className="mb-10 flex flex-wrap items-center gap-4">
                 <div className="h-px bg-indigo-200 flex-1"></div>
-                <h2 className="text-3xl font-black text-slate-800 bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-blue-700 px-4">
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-800 bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-blue-700 px-2 sm:px-4">
                   {yearData.year}
                 </h2>
                 <div className="h-px bg-indigo-200 flex-1"></div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExportCsv(yearData)}
+                  className="rounded-full border-indigo-200 text-indigo-800 hover:bg-indigo-50 font-semibold gap-1.5"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>CSV</span>
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">

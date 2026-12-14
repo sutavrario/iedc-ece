@@ -1,7 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, User, Calendar, ExternalLink, Building2, FileText, Hash } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BookOpen, User, Calendar, ExternalLink, Building2, FileText, Hash, FileSpreadsheet } from "lucide-react";
 import { motion } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
+import { downloadCsv } from "@/lib/csv";
 
 type BookChapterPublication = {
   paper: string;
@@ -112,6 +115,39 @@ const bookChapterData: AcademicYearData[] = [
 ];
 
 export default function InnovationBookChapter() {
+  const { toast } = useToast();
+
+  const handleExportCsv = (targetYear?: AcademicYearData) => {
+    const groups = targetYear ? [targetYear] : bookChapterData;
+    const rows = groups.flatMap((group) =>
+      group.publications.map((pub) => [
+        group.year,
+        pub.isbn ? "Book" : "Book Chapter",
+        pub.paper,
+        pub.authors,
+        pub.publisher || pub.publication || "",
+        pub.bookSeries || "",
+        pub.pages || "",
+        pub.year,
+        pub.isbn || "",
+        pub.doi || "",
+      ])
+    );
+
+    const suffix = targetYear
+      ? targetYear.year.replace(/[^a-zA-Z0-9]+/g, "_")
+      : "All_Years";
+    downloadCsv(
+      `IEDC_ECE_Books_And_Chapters_${suffix}.csv`,
+      ["Academic Year", "Type", "Title", "Authors", "Publisher / Publication", "Book Series", "Pages", "Year", "ISBN", "DOI"],
+      rows
+    );
+    toast({
+      title: "CSV Downloaded",
+      description: `Exported ${rows.length} book and chapter records.`,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gray-50/50">
       {/* Hero Section */}
@@ -131,9 +167,17 @@ export default function InnovationBookChapter() {
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-fuchsia-200">
               Books & Book Chapters
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-fuchsia-100/80 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-fuchsia-100/80 max-w-3xl mx-auto font-light leading-relaxed mb-8">
               Published academic books and contributions to edited volumes.
             </p>
+            <Button
+              type="button"
+              onClick={() => handleExportCsv()}
+              className="bg-white text-purple-950 hover:bg-fuchsia-50 font-bold rounded-full px-6 py-5 shadow-lg gap-2"
+            >
+              <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+              <span>Download All Books &amp; Chapters (CSV)</span>
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -142,12 +186,22 @@ export default function InnovationBookChapter() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {bookChapterData.map((yearData, yearIndex) => (
             <div key={yearIndex} className="mb-20">
-              <div className="mb-10 flex items-center gap-4">
+              <div className="mb-10 flex flex-wrap items-center gap-4">
                 <div className="h-px bg-fuchsia-200 flex-1"></div>
-                <h2 className="text-3xl font-black text-slate-800 bg-clip-text text-transparent bg-gradient-to-r from-purple-700 to-fuchsia-700 px-4">
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-800 bg-clip-text text-transparent bg-gradient-to-r from-purple-700 to-fuchsia-700 px-2 sm:px-4">
                   {yearData.year}
                 </h2>
                 <div className="h-px bg-fuchsia-200 flex-1"></div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExportCsv(yearData)}
+                  className="rounded-full border-fuchsia-200 text-purple-800 hover:bg-fuchsia-50 font-semibold gap-1.5"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>CSV</span>
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
