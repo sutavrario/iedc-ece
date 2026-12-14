@@ -555,10 +555,6 @@ export default function InnovationPatents() {
     );
   };
 
-  const flagshipPatents = useMemo(() => {
-    return PATENTS_DATA.filter((p) => p.featured);
-  }, []);
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-blue-500 selection:text-white">
       {/* ========================================================================= */}
@@ -677,90 +673,6 @@ export default function InnovationPatents() {
               <p className="text-xs text-slate-300 mt-1">Wearables, RF, IoT & VLSI</p>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 2. FLAGSHIP PATENT SPOTLIGHTS */}
-      {/* ========================================================================= */}
-      <section className="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-2">
-                <Sparkles className="w-4 h-4" />
-                Crown Jewels of IEDC IPR
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Flagship Protected Inventions
-              </h2>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-              High-profile granted international and national patents protecting critical technologies across thermal medical support, RF antennas, and IoT cryptography.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {flagshipPatents.map((patent, idx) => {
-              const domainMeta = getDomainStyle(patent.domain);
-              const DomainIcon = domainMeta.icon;
-              return (
-                <motion.div
-                  key={patent.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: idx * 0.1 }}
-                  className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 dark:hover:border-amber-500/50 shadow-sm hover:shadow-xl transition-all duration-300"
-                >
-                  <div>
-                    {/* Top status */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${domainMeta.badge}`}>
-                        <DomainIcon className="w-3.5 h-3.5" />
-                        {patent.domain.split(" ")[0]}
-                      </span>
-                      {getStatusBadge(patent.status, patent.jurisdiction)}
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors line-clamp-2 mb-3">
-                      {patent.title}
-                    </h3>
-
-                    {/* Abstract snippet */}
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
-                      {patent.abstract}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500 font-medium">Registration:</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-[11px] truncate max-w-[150px]">
-                        {patent.patentNumber || patent.applicationNumber}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                      <span>{patent.jurisdiction.split(" ")[0]}</span>
-                      {patent.grantDate && <span>Granted: {patent.grantDate}</span>}
-                    </div>
-
-                    <Button
-                      onClick={() => setSelectedPatent(patent)}
-                      variant="outline"
-                      size="sm"
-                      className="w-full mt-2 text-xs font-semibold justify-between border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-600 dark:hover:text-amber-400"
-                    >
-                      <span>View Patent Dossier</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </section>
 

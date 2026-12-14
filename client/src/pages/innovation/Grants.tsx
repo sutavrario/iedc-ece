@@ -660,10 +660,6 @@ export default function InnovationGrants() {
     }
   };
 
-  const flagshipProjects = useMemo(() => {
-    return RESEARCH_PROJECTS.filter((p) => p.featured);
-  }, []);
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-blue-500 selection:text-white">
       {/* ========================================================================= */}
@@ -787,90 +783,6 @@ export default function InnovationGrants() {
               <p className="text-xs text-slate-300 mt-1">Govt. (ISRO Respond) &amp; In-house R&amp;D</p>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 3. CURATED FLAGSHIP HIGHLIGHT SPOTLIGHTS */}
-      {/* ========================================================================= */}
-      <section className="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
-                <Sparkles className="w-4 h-4" />
-                High-Impact Research Spotlights
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Flagship Sponsored Innovations
-              </h2>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-              Selected key initiatives representing breakthroughs with multi-institutional funding and direct national & industry impact.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {flagshipProjects.map((project, idx) => {
-              const domainMeta = getDomainStyle(project.domain);
-              const DomainIcon = domainMeta.icon;
-              return (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm hover:shadow-xl transition-all duration-300"
-                >
-                  <div>
-                    {/* Header tags */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${domainMeta.badge}`}>
-                        <DomainIcon className="w-3.5 h-3.5" />
-                        {project.domain.split(" ")[0]}
-                      </span>
-                      {getStatusBadge(project.status)}
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 mb-3">
-                      {project.title}
-                    </h3>
-
-                    {/* Abstract snippet */}
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
-                      {project.abstract}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500 font-medium">Grant Valuation:</span>
-                      <span className="font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
-                        {project.amount}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                      <span className="truncate max-w-[130px] font-medium">{project.supportingAgency.split("(")[0]}</span>
-                      <span className="text-slate-600 dark:text-slate-400">{project.duration}</span>
-                    </div>
-
-                    <Button
-                      onClick={() => setSelectedProject(project)}
-                      variant="outline"
-                      size="sm"
-                      className="w-full mt-2 text-xs font-semibold justify-between border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400"
-                    >
-                      <span>Deep Dive Dossier</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </section>
 
