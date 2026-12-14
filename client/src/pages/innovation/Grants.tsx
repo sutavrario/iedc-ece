@@ -81,7 +81,7 @@ const RESEARCH_PROJECTS: SponsoredProject[] = [
   {
     id: "grant-isro",
     title: "Co-development and fabrication of Lunar Lander Hardware Simulation Setup with 2 Quadcopters and 6 WSN nodes",
-    pi: "Dr. Samiran Chattopadhyay, Prof. Subhabrata Banerjee",
+    pi: "Prof. Samiran Chattopadhyay, Prof. Subhabrata Banerjee",
     supportingAgency: "ISRO Respond project in collaboration with Jadavpur University",
     agencyType: "Government",
     duration: "Ongoing",

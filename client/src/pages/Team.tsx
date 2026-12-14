@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { User, Crown, Building, Users, ChevronRight } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -456,9 +455,6 @@ export default function People() {
                 <div className="flex items-center justify-center mb-6">
                   <div className={`w-4 h-4 ${committee.bgColor} rounded-full mr-3`}></div>
                   <h3 className="text-2xl font-bold iedc-gray">{committee.name}</h3>
-                  <Badge className={`ml-4 ${committee.bgColor} text-white text-xs`}>
-                    {committee.members.length} member{committee.members.length !== 1 ? 's' : ''}
-                  </Badge>
                 </div>
 
                 <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
@@ -526,18 +522,6 @@ export default function People() {
                                 <FaLinkedin className="w-4 h-4" />
                               </a>
                             )}
-                          </div>
-
-                          <div className="flex flex-wrap justify-center gap-1.5 mt-1">
-                            {member.committees.slice(0, 2).map((comm, commIndex) => (
-                              <Badge
-                                key={commIndex}
-                                className={`text-[10px] md:text-xs px-2 py-0.5 ${commIndex === 0 ? committee.bgColor + ' text-white' : 'bg-gray-200 text-gray-700'} shadow-sm`}
-                                title={comm}
-                              >
-                                {comm}
-                              </Badge>
-                            ))}
                           </div>
                         </div>
                       </motion.div>
