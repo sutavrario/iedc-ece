@@ -38,7 +38,7 @@ const facultyMembers = [
   {
     name: "Dr. Satyajit Chakrabarti",
     designation: "Director-IEM , Vice Chancellor- UEM",
-    bio: "Provides strategic leadership and vision for the IEM-UEM Group, overseeing academic and entrepreneurial initiatives.",
+    bio: "Provides strategic leadership and guidance to the IEM-UEM Group’s Innovation and Entrepreneurship Development Centre (IEDC), fostering an ecosystem of innovation, startup development, industry collaboration, research, intellectual property generation, and technology-driven entrepreneurship.",
     image: drSatyajitImg,
     icon: Crown,
     bgColor: "bg-purple-600",
