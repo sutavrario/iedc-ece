@@ -1,9 +1,22 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { Rocket, GraduationCap, Users, Target, Sparkles, ExternalLink } from "lucide-react";
+import { Rocket, GraduationCap, Users, Target, Sparkles, ExternalLink, Trophy } from "lucide-react";
 
-const startups = [
+interface StartupItem {
+  id: number;
+  name: string;
+  shortCode?: string;
+  mentor?: string;
+  members: string;
+  license?: string;
+  objective: string;
+  website?: string;
+  achievements?: string[];
+  color: string;
+}
+
+const startups: StartupItem[] = [
   {
     id: 1,
     name: "EDUTECH AI",
@@ -13,6 +26,32 @@ const startups = [
     objective: "Online Education Platform with Digital Twin and ERP Model",
     website: "https://edutech-frontend.vercel.app/",
     color: "from-blue-500 to-indigo-600"
+  },
+  {
+    id: 2,
+    name: "ARGUS",
+    shortCode: "AR",
+    members: "Shreyasi Samui, Richi Paul, Punarbosu Panja, Archisman Nebu",
+    objective: "Home Automation with Drone",
+    achievements: [
+      "বাংলা ভাষায় বিজ্ঞান সম্মেলন – 2nd Runner Up",
+      "Viksit Bharat Young Leaders Dialogue – Design for Bharat – Semifinalist (State Championship)",
+      "SBI Youth Ideathon – Semifinalist",
+    ],
+    color: "from-emerald-500 to-teal-600"
+  },
+  {
+    id: 3,
+    name: "AsPER",
+    shortCode: "AS",
+    members: "Tapas Dutta, Punarbosu Panja, Ahana Halder, Paridhi Khandelwal, Rishin Mukherjee, Swarnavo De",
+    objective: "Guided BOT",
+    achievements: [
+      "Tata Young Innovator – Winner",
+      "Viksit Bharat Young Leaders Dialogue – Design for Bharat – Semifinalist (State Championship)",
+      "SBI Youth Ideathon – Finalist",
+    ],
+    color: "from-amber-500 to-orange-600"
   }
 ];
 
@@ -68,7 +107,7 @@ export default function InnovationStartups() {
                       {/* Left: Logo/Icon Placeholder */}
                       <div className={`w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${startup.color} flex-shrink-0 flex items-center justify-center shadow-lg shadow-indigo-500/30 transform group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-500 border-4 border-white`}>
                         <span className="text-2xl sm:text-4xl md:text-5xl font-black text-white text-center leading-tight shadow-sm">
-                          {startup.name.split(' ').map(w => w[0]).join('')}
+                          {startup.shortCode || startup.name.split(' ').map(w => w[0]).join('')}
                         </span>
                       </div>
 
@@ -78,9 +117,11 @@ export default function InnovationStartups() {
                           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-indigo-900 tracking-tight">
                             {startup.name}
                           </h2>
-                          <Badge className="px-4 py-1.5 text-sm font-bold bg-amber-100 text-amber-700 border-amber-200 shadow-sm uppercase tracking-wider rounded-full self-start sm:self-auto">
-                            {startup.license}
-                          </Badge>
+                          {startup.license && (
+                            <Badge className="px-4 py-1.5 text-sm font-bold bg-amber-100 text-amber-700 border-amber-200 shadow-sm uppercase tracking-wider rounded-full self-start sm:self-auto">
+                              {startup.license}
+                            </Badge>
+                          )}
                         </div>
 
                         <div className="bg-gradient-to-r from-indigo-50 to-transparent p-5 rounded-2xl border border-indigo-100/50 mb-6">
@@ -92,23 +133,44 @@ export default function InnovationStartups() {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                          <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 group-hover:border-indigo-100 transition-colors">
-                            <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
-                              <GraduationCap className="w-6 h-6" />
+                        {startup.achievements && startup.achievements.length > 0 && (
+                          <div className="mb-6 bg-amber-50/60 border border-amber-200/70 rounded-2xl p-4 sm:p-5">
+                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 mb-3">
+                              <Trophy className="w-4 h-4 text-amber-600" />
+                              <span>Recognitions &amp; Achievements</span>
                             </div>
-                            <div>
-                              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Mentor</p>
-                              <p className="text-sm font-semibold text-slate-800">{startup.mentor}</p>
-                            </div>
+                            <ul className="space-y-2 text-sm text-slate-800 font-semibold">
+                              {startup.achievements.map((item, idx) => (
+                                <li key={idx} className="flex items-start gap-2.5">
+                                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold shrink-0 mt-0.5">
+                                    {idx + 1}
+                                  </span>
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
+                        )}
+
+                        <div className={`grid grid-cols-1 ${startup.mentor ? "sm:grid-cols-2" : ""} gap-6`}>
+                          {startup.mentor && (
+                            <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 group-hover:border-indigo-100 transition-colors">
+                              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <GraduationCap className="w-6 h-6" />
+                              </div>
+                              <div>
+                                <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Mentor</p>
+                                <p className="text-sm font-semibold text-slate-800">{startup.mentor}</p>
+                              </div>
+                            </div>
+                          )}
                           
                           <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 group-hover:border-indigo-100 transition-colors">
-                            <div className="w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                               <Users className="w-6 h-6" />
                             </div>
                             <div>
-                              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Founders / Members</p>
+                              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Team Members</p>
                               <p className="text-sm font-semibold text-slate-800">{startup.members}</p>
                             </div>
                           </div>
