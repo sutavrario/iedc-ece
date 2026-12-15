@@ -38,7 +38,7 @@ import koyelBandyopadhyayImg from "@assets/student_images/koyel_bandyopadhay.jpe
 const facultyMembers = [
   {
     name: "Dr. Satyajit Chakrabarti",
-    designation: "Director-IEM , Vice Chancellor- UEM",
+    designation: "Director- Institute of Engineering and Management, Kolkata\nVice Chancellor- University of Engineering and Management, Kolkata",
     bio: "Serve as the chief patron and strategic leader of the Innovation and Entrepreneurship Development Centre, providing vision, policy direction, funding and infrastructure support, and institutional backing to foster a culture of innovation and startup creation across the university.",
     image: drSatyajitImg,
     icon: Crown,
@@ -406,12 +406,12 @@ export default function People() {
       </section>
 
       <section className="pt-8 pb-16 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-10 sm:mb-12 text-slate-900 tracking-tight">
             LEADERSHIP &amp; EXPERTISE
           </h2>
 
-          <div className="flex flex-wrap justify-center gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 xl:gap-5">
             {facultyMembers.map((member, index) => (
               <motion.div
                 key={index}
@@ -420,31 +420,31 @@ export default function People() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-50px" }}
-                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.35rem)]"
+                className="h-full"
               >
                 <Card className="shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-iedc-blue overflow-hidden flex flex-col h-full group bg-white/50 backdrop-blur-sm">
                   {/* Faculty Photo (Large) */}
-                  <div className="w-full h-64 md:h-72 relative overflow-hidden bg-gray-100">
+                  <div className="w-full h-56 lg:h-52 xl:h-60 relative overflow-hidden bg-gray-100">
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     />
                   </div>
 
-                  <CardContent className="p-6 flex-1 flex flex-col relative z-10 bg-white">
-                    <div className="flex items-start justify-between mb-4 gap-4">
+                  <CardContent className="p-4 xl:p-5 flex-1 flex flex-col relative z-10 bg-white">
+                    <div className="flex items-start justify-between mb-3 gap-2">
                       <div>
-                        <h3 className="text-xl font-bold iedc-gray mb-1 group-hover:text-blue-700 transition-colors">{member.name}</h3>
-                        <p className="font-semibold text-blue-600 text-sm leading-tight">{member.designation}</p>
+                        <h3 className="text-lg xl:text-xl font-bold iedc-gray mb-1 group-hover:text-blue-700 transition-colors leading-snug">{member.name}</h3>
+                        <p className="font-semibold text-blue-600 text-xs xl:text-sm leading-tight whitespace-pre-line">{member.designation}</p>
                       </div>
-                      <div className={`flex-shrink-0 w-10 h-10 ${member.bgColor} rounded-full flex items-center justify-center shadow-md`}>
-                        <member.icon className="text-white h-5 w-5" />
+                      <div className={`flex-shrink-0 w-9 h-9 ${member.bgColor} rounded-full flex items-center justify-center shadow-md`}>
+                        <member.icon className="text-white h-4 w-4" />
                       </div>
                     </div>
 
-                    <div className="mt-auto pt-4 border-t border-gray-100">
-                      <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
+                    <div className="mt-auto pt-3 border-t border-gray-100">
+                      <p className="text-gray-600 text-xs xl:text-sm leading-relaxed">{member.bio}</p>
                     </div>
                   </CardContent>
                 </Card>
