@@ -47,7 +47,7 @@ const facultyMembers = [
   {
     name: "Prof. Samiran Chattopadhyay",
     designation: "Chief Advisor · Director, Research Development & Research Professor, University of Engineering and Management, Kolkata",
-    bio: "Providing guidance by linking the university's research output to innovation and entrepreneurship, helping translate faculty and student research into patents, prototypes, and startups, and facilitating research grants, industry collaborations, and technology transfer opportunities.",
+    bio: "Provides high-level strategic and academic guidance to the IEDC by steering its research-driven innovation agenda, mentoring faculty and student innovators, and helping secure research funding, industry partnerships, and pathways for turning research into patents, prototypes, and startups.",
     image: profSamiranImg,
     icon: Award,
     bgColor: "bg-indigo-600",
