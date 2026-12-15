@@ -1,11 +1,12 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { User, Crown, Building, Users, ChevronRight } from "lucide-react";
+import { User, Crown, Building, Users, ChevronRight, Award } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
 import drSatyajitImg from "@assets/faculty_images/satyajit_chakrabarti.jpg";
 import drMalayImg from "@assets/faculty_images/malay_gangopadhyay.jpg";
 import drSubhabrataImg from "@assets/faculty_images/subhabrata_banerjee.jpg";
 import drIndranilImg from "@assets/faculty_images/indranil_maity.jpg";
+import profSamiranImg from "@assets/faculty_images/samiran_chattopadhyay.jpg";
 
 // Student images
 import punarbosuPanjaImg from "@assets/student_images/punarbosu_panja.jpeg";
@@ -38,15 +39,23 @@ const facultyMembers = [
   {
     name: "Dr. Satyajit Chakrabarti",
     designation: "Director-IEM , Vice Chancellor- UEM",
-    bio: "Provides strategic leadership and guidance to the IEM-UEM Group’s Innovation and Entrepreneurship Development Centre (IEDC), fostering an ecosystem of innovation, startup development, industry collaboration, research, intellectual property generation, and technology-driven entrepreneurship.",
+    bio: "Serve as the chief patron and strategic leader of the Innovation and Entrepreneurship Development Centre, providing vision, policy direction, funding and infrastructure support, and institutional backing to foster a culture of innovation and startup creation across the university.",
     image: drSatyajitImg,
     icon: Crown,
     bgColor: "bg-purple-600",
   },
   {
+    name: "Prof. Samiran Chattopadhyay",
+    designation: "Chief Advisor · Director, Research Development & Research Professor",
+    bio: "Providing guidance by linking the university's research output to innovation and entrepreneurship, helping translate faculty and student research into patents, prototypes, and startups, and facilitating research grants, industry collaborations, and technology transfer opportunities.",
+    image: profSamiranImg,
+    icon: Award,
+    bgColor: "bg-indigo-600",
+  },
+  {
     name: "Dr. Malay Gangopadhyay",
     designation: "Vice Principal, Institute of Engineering and Management",
-    bio: "Provides strategic leadership in academic excellence, institutional governance, and industry-academia collaboration, while championing research, patenting, and innovation in engineering and technology across the Institution.",
+    bio: "Support the IEDC by integrating innovation and entrepreneurship into the curriculum, approving academic flexibility (such as credit recognition and project-based learning for startup work), and coordinating between faculty, departments, and the cell to ensure its activities align with the institution's academic goals.",
     image: drMalayImg,
     icon: Building,
     bgColor: "bg-iedc-blue",
@@ -54,7 +63,7 @@ const facultyMembers = [
   {
     name: "Dr. Subhabrata Banerjee",
     designation: "Professor, Assistant HOD and Coordinator IEDC",
-    bio: "Heads the Innovation and Entrepreneurship Development Center (IEDC) of the Electronics and Communication Engineering Department, fostering student innovation, patents, product development, sponsored research, industry collaboration, and entrepreneurship training.",
+    bio: "Leads the IEDC's daily functioning by organizing workshops, hackathons, mentoring programs, and incubation support, building partnerships with students, faculty, mentors, and outside agencies, and keeping institutional leadership informed of the cell's progress.",
     image: drSubhabrataImg,
     icon: Users,
     bgColor: "bg-green-600",
@@ -62,7 +71,7 @@ const facultyMembers = [
   {
     name: "Dr. Indranil Maity",
     designation: "Associate Professor and Co-Coordinator IEDC ECE",
-    bio: "Collaborates with Dr. Subhabrata Banerjee to manage IEDC activities, focusing on Sponsored Research, industry partnerships, and entrepreneurial training.",
+    bio: "Works alongside the Coordinator to keep the IEDC running smoothly by helping organize events, workshops, and mentoring sessions, encouraging student and startup participation, managing records and documentation.",
     image: drIndranilImg,
     icon: Users,
     bgColor: "bg-iedc-light-blue",
@@ -399,10 +408,10 @@ export default function People() {
       <section className="pt-8 pb-16 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-10 sm:mb-12 text-slate-900 tracking-tight">
-            Faculty Members
+            LEADERSHIP &amp; EXPERTISE
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+          <div className="flex flex-wrap justify-center gap-6 xl:gap-8">
             {facultyMembers.map((member, index) => (
               <motion.div
                 key={index}
@@ -411,7 +420,7 @@ export default function People() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-50px" }}
-                className="h-full"
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.35rem)]"
               >
                 <Card className="shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-iedc-blue overflow-hidden flex flex-col h-full group bg-white/50 backdrop-blur-sm">
                   {/* Faculty Photo (Large) */}
