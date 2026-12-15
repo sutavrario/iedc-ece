@@ -46,7 +46,7 @@ const facultyMembers = [
   },
   {
     name: "Prof. Samiran Chattopadhyay",
-    designation: "Chief Advisor · Director, Research Development & Research Professor",
+    designation: "Chief Advisor · Director, Research Development & Research Professor, University of Engineering and Management, Kolkata",
     bio: "Providing guidance by linking the university's research output to innovation and entrepreneurship, helping translate faculty and student research into patents, prototypes, and startups, and facilitating research grants, industry collaborations, and technology transfer opportunities.",
     image: profSamiranImg,
     icon: Award,
@@ -54,7 +54,7 @@ const facultyMembers = [
   },
   {
     name: "Dr. Malay Gangopadhyay",
-    designation: "Vice Principal, Institute of Engineering and Management",
+    designation: "Advisor · Vice Principal, Institute of Engineering and Management, Kolkata",
     bio: "Support the IEDC by integrating innovation and entrepreneurship into the curriculum, approving academic flexibility (such as credit recognition and project-based learning for startup work), and coordinating between faculty, departments, and the cell to ensure its activities align with the institution's academic goals.",
     image: drMalayImg,
     icon: Building,
@@ -62,7 +62,7 @@ const facultyMembers = [
   },
   {
     name: "Dr. Subhabrata Banerjee",
-    designation: "Professor, Assistant HOD and Coordinator IEDC",
+    designation: "Professor, Assistant HOD and Coordinator IEDC ECE, Institute of Engineering and Management, Kolkata",
     bio: "Leads the IEDC's daily functioning by organizing workshops, hackathons, mentoring programs, and incubation support, building partnerships with students, faculty, mentors, and outside agencies, and keeping institutional leadership informed of the cell's progress.",
     image: drSubhabrataImg,
     icon: Users,
@@ -70,7 +70,7 @@ const facultyMembers = [
   },
   {
     name: "Dr. Indranil Maity",
-    designation: "Associate Professor and Co-Coordinator IEDC ECE",
+    designation: "Associate Professor and Co-Coordinator IEDC ECE, Institute of Engineering and Management, Kolkata",
     bio: "Works alongside the Coordinator to keep the IEDC running smoothly by helping organize events, workshops, and mentoring sessions, encouraging student and startup participation, managing records and documentation.",
     image: drIndranilImg,
     icon: Users,
